@@ -1,0 +1,10 @@
+Flask
+scikit-learn
+pandas
+numpy
+joblib
+Flask-CORS
+Flask-SQLAlchemy
+Werkzeug
+python-dotenv
+bcrypt

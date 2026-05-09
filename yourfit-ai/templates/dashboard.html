@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - YourFit AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Welcome Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2><i class="fas fa-user-circle me-2"></i>Welcome back, <span id="username">Loading...</span>!</h2>
+                            <p class="mb-0">Your personal AI fashion stylist is ready to help you find the perfect Pakistani outfit.</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-light" onclick="showNewRecommendation()">
+                                    <i class="fas fa-magic me-2"></i>New Recommendation
+                                </button>
+                                <button class="btn btn-outline-light" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Recommendation Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-light">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-sparkles me-2 text-primary"></i>Quick AI Recommendation
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form id="dashboard-recommendation-form">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Height</label>
+                                <select class="form-select" id="dash-height" name="height" required>
+                                    <option value="">Select Height</option>
+                                    <option value="Short">Short (Under 5'4")</option>
+                                    <option value="Medium">Medium (5'4" - 5'7")</option>
+                                    <option value="Tall">Tall (Over 5'7")</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Body Shape</label>
+                                <select class="form-select" id="dash-body_shape" name="body_shape" required>
+                                    <option value="">Select Body Shape</option>
+                                    <option value="Pear">🍐 Pear</option>
+                                    <option value="Apple">🍎 Apple</option>
+                                    <option value="Rectangle">📱 Rectangle</option>
+                                    <option value="Hourglass">⏳ Hourglass</option>
+                                    <option value="Triangle">🔺 Triangle</option>
+                                    <option value="Oval">⭕ Oval</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Leg Ratio</label>
+                                <select class="form-select" id="dash-leg_ratio" name="leg_ratio" required>
+                                    <option value="">Select Leg Ratio</option>
+                                    <option value="Short">Short</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Long">Long</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Shoulder Width</label>
+                                <select class="form-select" id="dash-shoulder" name="shoulder" required>
+                                    <option value="">Select Shoulder</option>
+                                    <option value="Narrow">Narrow</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Broad">Broad</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Torso Length</label>
+                                <select class="form-select" id="dash-torso" name="torso" required>
+                                    <option value="">Select Torso</option>
+                                    <option value="Short">Short</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Long">Long</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3 d-flex align-items-end">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-magic me-2"></i>Get Recommendation
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <!-- Dashboard Recommendation Result -->
+                    <div id="dashboard-recommendation-result" style="display: none;" class="mt-4">
+                        <div class="alert alert-success">
+                            <h5><i class="fas fa-star me-2"></i>Recommended Outfit</h5>
+                            <h4 id="dash-recommended-outfit" class="fw-bold text-primary"></h4>
+                            <p><strong>Confidence: <span id="dash-confidence-level"></span>%</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendation History -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-history me-2 text-primary"></i>Your Recommendation History
+                    </h4>
+                    <button class="btn btn-outline-primary btn-sm" onclick="loadHistory()">
+                        <i class="fas fa-sync-alt me-2"></i>Refresh
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="history-loading" class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2">Loading your history...</p>
+                    </div>
+                    
+                    <div id="history-container">
+                        <!-- History items will be loaded here -->
+                    </div>
+                    
+                    <div id="history-empty" style="display: none;" class="text-center text-muted py-5">
+                        <i class="fas fa-inbox fa-3x mb-3"></i>
+                        <h5>No recommendations yet</h5>
+                        <p>Use the quick recommendation form above to get your first AI-powered outfit suggestion!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Profile Modal -->
+<div class="modal fade" id="profileModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-user me-2"></i>Your Profile</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="profile-info">
+                    <div class="row">
+                        <div class="col-sm-4"><strong>Username:</strong></div>
+                        <div class="col-sm-8" id="profile-username">-</div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-sm-4"><strong>Email:</strong></div>
+                        <div class="col-sm-8" id="profile-email">-</div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-sm-4"><strong>Gender:</strong></div>
+                        <div class="col-sm-8" id="profile-gender">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Dashboard-specific JavaScript
+let userGender = 'female'; // Will be loaded from user profile
+
+// Load user information on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadUserInfo();
+    loadHistory();
+});
+
+// Load user information
+async function loadUserInfo() {
+    try {
+        const response = await fetch('/api/user');
+        if (response.ok) {
+            const data = await response.json();
+            document.getElementById('username').textContent = data.username;
+            document.getElementById('profile-username').textContent = data.username;
+            document.getElementById('profile-email').textContent = data.email;
+            document.getElementById('profile-gender').textContent = data.gender.charAt(0).toUpperCase() + data.gender.slice(1);
+            userGender = data.gender;
+        } else {
+            // Redirect to home if not logged in
+            window.location.href = '/';
+        }
+    } catch (error) {
+        console.error('Error loading user info:', error);
+        showAlert('Error loading user information', 'danger');
+    }
+}
+
+// Dashboard recommendation form handler
+document.getElementById('dashboard-recommendation-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(e.target);
+    const data = {
+        height: formData.get('height'),
+        body_shape: formData.get('body_shape'),
+        leg_ratio: formData.get('leg_ratio'),
+        shoulder: formData.get('shoulder'),
+        torso: formData.get('torso'),
+        gender: userGender
+    };
+    
+    try {
+        const response = await fetch('/api/predict', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+            // Show recommendation
+            document.getElementById('dash-recommended-outfit').textContent = result.recommendation;
+            document.getElementById('dash-confidence-level').textContent = result.confidence;
+            document.getElementById('dashboard-recommendation-result').style.display = 'block';
+            
+            // Reload history to show new recommendation
+            loadHistory();
+            
+            showAlert('Recommendation generated successfully!', 'success');
+        } else {
+            showAlert(result.error || 'Error getting recommendation', 'danger');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        showAlert('Network error. Please try again.', 'danger');
+    }
+});
+
+// Load recommendation history
+async function loadHistory() {
+    const loadingDiv = document.getElementById('history-loading');
+    const containerDiv = document.getElementById('history-container');
+    const emptyDiv = document.getElementById('history-empty');
+    
+    loadingDiv.style.display = 'block';
+    containerDiv.innerHTML = '';
+    emptyDiv.style.display = 'none';
+    
+    try {
+        const response = await fetch('/api/history');
+        if (response.ok) {
+            const data = await response.json();
+            loadingDiv.style.display = 'none';
+            
+            if (data.history.length === 0) {
+                emptyDiv.style.display = 'block';
+            } else {
+                displayHistory(data.history);
+            }
+        } else {
+            loadingDiv.style.display = 'none';
+            showAlert('Error loading history', 'danger');
+        }
+    } catch (error) {
+        console.error('Error loading history:', error);
+        loadingDiv.style.display = 'none';
+        showAlert('Network error loading history', 'danger');
+    }
+}
+
+// Display history items
+function displayHistory(history) {
+    const container = document.getElementById('history-container');
+    
+    history.forEach(item => {
+        const historyItem = document.createElement('div');
+        historyItem.className = 'history-item border rounded p-3 mb-3';
+        historyItem.innerHTML = `
+            <div class="row">
+                <div class="col-md-8">
+                    <h5 class="text-primary mb-2">
+                        <i class="fas fa-tshirt me-2"></i>${item.recommendation}
+                    </h5>
+                    <div class="row text-muted small">
+                        <div class="col-6">
+                            <strong>Height:</strong> ${item.height} | 
+                            <strong>Shape:</strong> ${item.body_shape}
+                        </div>
+                        <div class="col-6">
+                            <strong>Legs:</strong> ${item.leg_ratio} | 
+                            <strong>Torso:</strong> ${item.torso}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="badge bg-success mb-2">
+                        <i class="fas fa-thumbs-up me-1"></i>${item.confidence}% Confidence
+                    </div>
+                    <div class="text-muted small">
+                        <i class="fas fa-clock me-1"></i>${new Date(item.created_at).toLocaleDateString()}
+                    </div>
+                </div>
+            </div>
+        `;
+        container.appendChild(historyItem);
+    });
+}
+
+// Show new recommendation section
+function showNewRecommendation() {
+    document.querySelector('#dashboard-recommendation-form').scrollIntoView({
+        behavior: 'smooth'
+    });
+}
+
+// Logout function
+async function logout() {
+    try {
+        const response = await fetch('/api/logout', { method: 'POST' });
+        if (response.ok) {
+            showAlert('Logged out successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = '/';
+            }, 1500);
+        }
+    } catch (error) {
+        console.error('Error logging out:', error);
+        showAlert('Error logging out', 'danger');
+    }
+}
+</script>
+{% endblock %}

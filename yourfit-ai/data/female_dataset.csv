@@ -1,0 +1,37 @@
+Height,BodyShape,LegRatio,Shoulder,Torso,Recommendation
+Short,Pear,Short,Narrow,Long,Long Straight Shirt
+Short,Pear,Long,Narrow,Short,A-Line Kameez with Straight Pants
+Short,Apple,Short,Broad,Long,Loose Fit Kurti
+Short,Apple,Long,Broad,Short,Empire Waist Kameez
+Short,Rectangle,Short,Narrow,Long,Fitted Shirt with Palazzo
+Short,Rectangle,Long,Narrow,Short,Straight Cut Suit
+Short,Hourglass,Short,Medium,Long,Fitted Kameez with Churidar
+Short,Hourglass,Long,Medium,Short,Anarkali Dress
+Medium,Pear,Short,Narrow,Long,Long Kurti with Leggings
+Medium,Pear,Long,Narrow,Short,Straight Kameez with Dupatta
+Medium,Apple,Short,Broad,Long,Kaftan Style Dress
+Medium,Apple,Long,Broad,Short,Tunic with Wide Pants
+Medium,Rectangle,Short,Narrow,Long,Layered Kurta Set
+Medium,Rectangle,Long,Narrow,Short,Classic Salwar Kameez
+Medium,Hourglass,Short,Medium,Long,Sharara Suit
+Medium,Hourglass,Long,Medium,Short,Gharara Set
+Tall,Pear,Short,Narrow,Long,Long Anarkali
+Tall,Pear,Long,Narrow,Short,Palazzo Suit
+Tall,Apple,Short,Broad,Long,Flowy Maxi Dress
+Tall,Apple,Long,Broad,Short,Cape Style Kurta
+Tall,Rectangle,Short,Narrow,Long,Straight Long Kurta
+Tall,Rectangle,Long,Narrow,Short,Formal Suit Set
+Tall,Hourglass,Short,Medium,Long,Designer Lehenga Choli
+Tall,Hourglass,Long,Medium,Short,Pakistani Formal Dress
+Short,Pear,Medium,Narrow,Medium,Printed Kurti with Pants
+Short,Apple,Medium,Broad,Medium,Flowing Shirt Dress
+Short,Rectangle,Medium,Narrow,Medium,Simple Kameez Set
+Short,Hourglass,Medium,Medium,Medium,Traditional Suit
+Medium,Pear,Medium,Narrow,Medium,Cotton Suit Set
+Medium,Apple,Medium,Broad,Medium,Comfortable Kaftan
+Medium,Rectangle,Medium,Narrow,Medium,Daily Wear Kurta
+Medium,Hourglass,Medium,Medium,Medium,Semi-formal Dress
+Tall,Pear,Medium,Narrow,Medium,Long Cotton Dress
+Tall,Apple,Medium,Broad,Medium,Relaxed Fit Maxi
+Tall,Rectangle,Medium,Narrow,Medium,Professional Suit
+Tall,Hourglass,Medium,Medium,Medium,Elegant Long Dress

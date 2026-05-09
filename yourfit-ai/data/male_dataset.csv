@@ -1,0 +1,36 @@
+Height,BodyShape,LegRatio,Shoulder,Torso,Recommendation
+Short,Rectangle,Short,Narrow,Long,Straight Kurta Pajama
+Short,Rectangle,Long,Narrow,Short,Short Kurta with Jeans
+Short,Triangle,Short,Broad,Long,Loose Fit Shalwar Kameez
+Short,Triangle,Long,Broad,Short,Casual Shirt with Trouser
+Short,Oval,Short,Medium,Long,Traditional Kurta Set
+Short,Oval,Long,Medium,Short,Modern Kurta with Pants
+Medium,Rectangle,Short,Narrow,Long,Classic Shalwar Kameez
+Medium,Rectangle,Long,Narrow,Short,Formal Shirt Trouser
+Medium,Triangle,Short,Broad,Long,Designer Kurta Pajama
+Medium,Triangle,Long,Broad,Short,Waistcoat with Kurta
+Medium,Oval,Short,Medium,Long,Embroidered Kurta Set
+Medium,Oval,Long,Medium,Short,Semi-formal Attire
+Tall,Rectangle,Short,Narrow,Long,Long Kurta with Churidar
+Tall,Rectangle,Long,Narrow,Short,Formal Three Piece
+Tall,Triangle,Short,Broad,Long,Traditional Sherwani
+Tall,Triangle,Long,Broad,Short,Bandhgala Suit
+Tall,Oval,Short,Medium,Long,Royal Kurta Pajama
+Tall,Oval,Long,Medium,Short,Designer Formal Wear
+Short,Rectangle,Medium,Narrow,Medium,Simple Kurta Set
+Short,Triangle,Medium,Broad,Medium,Cotton Shalwar Suit
+Short,Oval,Medium,Medium,Medium,Casual Wear Set
+Medium,Rectangle,Medium,Narrow,Medium,Office Wear Kurta
+Medium,Triangle,Medium,Broad,Medium,Party Wear Suit
+Medium,Oval,Medium,Medium,Medium,Festive Kurta Pajama
+Tall,Rectangle,Medium,Narrow,Medium,Professional Attire
+Tall,Triangle,Medium,Broad,Medium,Wedding Guest Outfit
+Tall,Oval,Medium,Medium,Medium,Traditional Ceremony Wear
+Short,Rectangle,Long,Broad,Long,Pathani Suit
+Short,Triangle,Short,Medium,Short,Nehru Jacket Set
+Medium,Rectangle,Short,Medium,Long,Jodhpuri Suit
+Medium,Triangle,Long,Medium,Medium,Indo-western Kurta
+Tall,Rectangle,Medium,Medium,Short,Angrakha Style Kurta
+Tall,Triangle,Medium,Narrow,Long,Classical Sherwani Set
+Short,Oval,Short,Broad,Medium,Relaxed Fit Kurta
+Medium,Oval,Long,Broad,Long,Formal Pakistani Suit
