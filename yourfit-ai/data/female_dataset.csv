@@ -1,37 +1,73 @@
-Height,BodyShape,LegRatio,Shoulder,Torso,Recommendation
-Short,Pear,Short,Narrow,Long,Long Straight Shirt
-Short,Pear,Long,Narrow,Short,A-Line Kameez with Straight Pants
-Short,Apple,Short,Broad,Long,Loose Fit Kurti
-Short,Apple,Long,Broad,Short,Empire Waist Kameez
-Short,Rectangle,Short,Narrow,Long,Fitted Shirt with Palazzo
-Short,Rectangle,Long,Narrow,Short,Straight Cut Suit
-Short,Hourglass,Short,Medium,Long,Fitted Kameez with Churidar
-Short,Hourglass,Long,Medium,Short,Anarkali Dress
-Medium,Pear,Short,Narrow,Long,Long Kurti with Leggings
-Medium,Pear,Long,Narrow,Short,Straight Kameez with Dupatta
-Medium,Apple,Short,Broad,Long,Kaftan Style Dress
-Medium,Apple,Long,Broad,Short,Tunic with Wide Pants
-Medium,Rectangle,Short,Narrow,Long,Layered Kurta Set
-Medium,Rectangle,Long,Narrow,Short,Classic Salwar Kameez
-Medium,Hourglass,Short,Medium,Long,Sharara Suit
-Medium,Hourglass,Long,Medium,Short,Gharara Set
-Tall,Pear,Short,Narrow,Long,Long Anarkali
-Tall,Pear,Long,Narrow,Short,Palazzo Suit
-Tall,Apple,Short,Broad,Long,Flowy Maxi Dress
-Tall,Apple,Long,Broad,Short,Cape Style Kurta
-Tall,Rectangle,Short,Narrow,Long,Straight Long Kurta
-Tall,Rectangle,Long,Narrow,Short,Formal Suit Set
-Tall,Hourglass,Short,Medium,Long,Designer Lehenga Choli
-Tall,Hourglass,Long,Medium,Short,Pakistani Formal Dress
-Short,Pear,Medium,Narrow,Medium,Printed Kurti with Pants
-Short,Apple,Medium,Broad,Medium,Flowing Shirt Dress
-Short,Rectangle,Medium,Narrow,Medium,Simple Kameez Set
-Short,Hourglass,Medium,Medium,Medium,Traditional Suit
-Medium,Pear,Medium,Narrow,Medium,Cotton Suit Set
-Medium,Apple,Medium,Broad,Medium,Comfortable Kaftan
-Medium,Rectangle,Medium,Narrow,Medium,Daily Wear Kurta
-Medium,Hourglass,Medium,Medium,Medium,Semi-formal Dress
-Tall,Pear,Medium,Narrow,Medium,Long Cotton Dress
-Tall,Apple,Medium,Broad,Medium,Relaxed Fit Maxi
-Tall,Rectangle,Medium,Narrow,Medium,Professional Suit
-Tall,Hourglass,Medium,Medium,Medium,Elegant Long Dress
+Height,BodyShape,LegRatio,Shoulder,Torso,Occasion,Recommendation1,Recommendation2,Recommendation3
+Short,Pear,Short,Narrow,Long,Casual,A-Line Midi Dress,High-waisted Jeans with Tunic,Flowy Blouse with Wide-leg Pants
+Short,Pear,Long,Narrow,Short,Casual,Empire Waist Top with Straight Jeans,Wrap Dress,Peasant Blouse with Bootcut Jeans
+Short,Apple,Short,Broad,Long,Casual,Loose Fit Tunic,V-neck Cardigan with Tank,Flowy Kimono Style Top
+Short,Apple,Long,Broad,Short,Casual,Empire Waist Dress,Peplum Top with Dark Jeans,Drape Front Cardigan
+Short,Rectangle,Short,Narrow,Long,Casual,Fitted Blouse with Wide Pants,Belted Tunic Dress,Layered Tank with Cardigan
+Short,Rectangle,Long,Narrow,Short,Casual,Straight Cut Dress,Button-down with Skinny Jeans,Fitted Blazer with Pants
+Short,Hourglass,Short,Medium,Long,Casual,Wrap Top with High-waist Pants,Fitted Dress with Belt,Scoop Neck with A-line Skirt
+Short,Hourglass,Long,Medium,Short,Casual,Bodycon Midi Dress,Fitted Blouse with Pencil Skirt,Wrap Dress
+Medium,Pear,Short,Narrow,Long,Casual,Long Tunic with Leggings,A-line Dress,Flowy Top with Straight Jeans
+Medium,Pear,Long,Narrow,Short,Casual,Empire Waist Dress,Peasant Top with Bootcut Jeans,Wrap Style Blouse
+Medium,Apple,Short,Broad,Long,Casual,Flowy Maxi Dress,Tunic with Wide Leg Pants,Loose Fit Cardigan
+Medium,Apple,Long,Broad,Short,Casual,Empire Dress,Drape Top with Dark Jeans,Kimono Style Jacket
+Medium,Rectangle,Short,Narrow,Long,Casual,Layered Look with Cardigan,Straight Dress with Belt,Tunic with Skinny Jeans
+Medium,Rectangle,Long,Narrow,Short,Casual,Shift Dress,Blouse with Straight Pants,Fitted Top with A-line Skirt
+Medium,Hourglass,Short,Medium,Long,Casual,Wrap Dress,Fitted Top with Flare Jeans,Belted Tunic
+Medium,Hourglass,Long,Medium,Short,Casual,Bodycon Dress,Fitted Blouse with Pencil Skirt,Wrap Top with Skinny Jeans
+Tall,Pear,Short,Narrow,Long,Casual,Long Maxi Dress,Tunic with Wide Leg Pants,Flowy Blouse with Palazzo Pants
+Tall,Pear,Long,Narrow,Short,Casual,Empire Waist Maxi,A-line Dress,Long Cardigan with Jeans
+Tall,Apple,Short,Broad,Long,Casual,Flowing Maxi Dress,Long Tunic with Leggings,Drape Front Top
+Tall,Apple,Long,Broad,Short,Casual,Empire Maxi Dress,Long Cardigan with Tank,Kimono with Wide Pants
+Tall,Rectangle,Short,Narrow,Long,Casual,Long Straight Dress,Maxi Cardigan,Tunic with Palazzo Pants
+Tall,Rectangle,Long,Narrow,Short,Casual,Shift Dress,Long Blouse with Skinny Jeans,Maxi Dress with Belt
+Tall,Hourglass,Short,Medium,Long,Casual,Wrap Maxi Dress,Long Fitted Cardigan,Belted Long Tunic
+Tall,Hourglass,Long,Medium,Short,Casual,Bodycon Maxi,Fitted Long Blouse,Wrap Dress with Belt
+Short,Pear,Short,Narrow,Long,Work,A-Line Blouse with Dress Pants,Cardigan with Pencil Skirt,Modest Sheath Dress
+Short,Pear,Long,Narrow,Short,Work,Empire Waist Blouse,Wrap Style Top with Trousers,Professional Dress with Jacket
+Short,Apple,Short,Broad,Long,Work,Loose Fit Blazer,Tunic Style Blouse,Flowy Blouse with Structured Pants
+Short,Apple,Long,Broad,Short,Work,Empire Blazer,Drape Front Top,Cardigan with Dress Pants
+Short,Rectangle,Short,Narrow,Long,Work,Fitted Blazer with Wide Leg Pants,Button-down with Pencil Skirt,Structured Dress
+Short,Rectangle,Long,Narrow,Short,Work,Tailored Jacket,Fitted Blouse with Trousers,Professional Shift Dress
+Short,Hourglass,Short,Medium,Long,Work,Fitted Blazer with Belt,Wrap Blouse with Dress Pants,Sheath Dress with Cardigan
+Short,Hourglass,Long,Medium,Short,Work,Belted Blazer,Fitted Blouse with Pencil Skirt,Wrap Dress with Jacket
+Medium,Pear,Short,Narrow,Long,Work,Tunic Blouse with Dress Pants,A-line Blazer,Professional Dress
+Medium,Pear,Long,Narrow,Short,Work,Empire Blouse with Trousers,Wrap Top with Blazer,Modest A-line Dress
+Medium,Apple,Short,Broad,Long,Work,Flowy Blazer,Tunic with Structured Pants,Loose Fit Professional Dress
+Medium,Apple,Long,Broad,Short,Work,Empire Jacket,Drape Blouse with Dress Pants,Cardigan with Professional Dress
+Medium,Rectangle,Short,Narrow,Long,Work,Structured Blazer,Button-down with Wide Leg Pants,Professional Sheath Dress
+Medium,Rectangle,Long,Narrow,Short,Work,Tailored Jacket with Belt,Fitted Blouse with Trousers,Shift Dress with Blazer
+Medium,Hourglass,Short,Medium,Long,Work,Fitted Blazer,Wrap Blouse with Dress Pants,Belted Professional Dress
+Medium,Hourglass,Long,Medium,Short,Work,Belted Jacket,Fitted Blouse with Pencil Skirt,Wrap Dress with Cardigan
+Tall,Pear,Short,Narrow,Long,Work,Long Blazer with Wide Pants,Tunic Blouse with Dress Pants,Professional Maxi Dress
+Tall,Pear,Long,Narrow,Short,Work,Long Cardigan with Trousers,Empire Blouse,A-line Professional Dress
+Tall,Apple,Short,Broad,Long,Work,Long Flowy Blazer,Tunic with Structured Pants,Loose Professional Dress
+Tall,Apple,Long,Broad,Short,Work,Long Empire Jacket,Drape Blouse,Cardigan with Long Dress
+Tall,Rectangle,Short,Narrow,Long,Work,Long Structured Blazer,Maxi Cardigan with Pants,Professional Long Dress
+Tall,Rectangle,Long,Narrow,Short,Work,Long Tailored Jacket,Fitted Long Blouse,Professional Maxi with Belt
+Tall,Hourglass,Short,Medium,Long,Work,Long Fitted Blazer,Wrap Maxi Blouse,Belted Professional Dress
+Tall,Hourglass,Long,Medium,Short,Work,Long Belted Jacket,Fitted Long Cardigan,Professional Wrap Dress
+Short,Pear,Short,Narrow,Long,Party,A-Line Cocktail Dress,Flowy Blouse with Dress Pants,Modest Party Dress
+Short,Pear,Long,Narrow,Short,Party,Empire Waist Party Dress,Wrap Top with Elegant Pants,Dressy Blouse with Skirt
+Short,Apple,Short,Broad,Long,Party,Flowy Evening Dress,Loose Elegant Top,Drape Front Party Dress
+Short,Apple,Long,Broad,Short,Party,Empire Evening Dress,Elegant Cardigan,Modest Cocktail Dress
+Short,Rectangle,Short,Narrow,Long,Party,Fitted Evening Dress,Elegant Blouse with Dress Pants,Party Dress with Jacket
+Short,Rectangle,Long,Narrow,Short,Party,Straight Cocktail Dress,Elegant Blazer,Fitted Party Dress
+Short,Hourglass,Short,Medium,Long,Party,Wrap Cocktail Dress,Fitted Evening Top,Elegant Dress with Belt
+Short,Hourglass,Long,Medium,Short,Party,Bodycon Party Dress,Fitted Elegant Blouse,Wrap Evening Dress
+Medium,Pear,Short,Narrow,Long,Party,Long Elegant Dress,Dressy Tunic,A-line Evening Dress
+Medium,Pear,Long,Narrow,Short,Party,Empire Evening Dress,Elegant Wrap Top,Modest Party Dress
+Medium,Apple,Short,Broad,Long,Party,Flowy Evening Dress,Elegant Loose Top,Drape Party Dress
+Medium,Apple,Long,Broad,Short,Party,Empire Cocktail Dress,Elegant Cardigan,Modest Evening Dress
+Medium,Rectangle,Short,Narrow,Long,Party,Elegant Shift Dress,Dressy Blouse with Pants,Evening Dress with Jacket
+Medium,Rectangle,Long,Narrow,Short,Party,Cocktail Dress with Belt,Elegant Fitted Top,Party Dress with Cardigan
+Medium,Hourglass,Short,Medium,Long,Party,Wrap Evening Dress,Fitted Cocktail Dress,Elegant Belted Dress
+Medium,Hourglass,Long,Medium,Short,Party,Bodycon Evening Dress,Fitted Party Blouse,Wrap Cocktail Dress
+Tall,Pear,Short,Narrow,Long,Party,Long Evening Gown,Elegant Maxi Dress,Formal Long Dress
+Tall,Pear,Long,Narrow,Short,Party,Empire Evening Gown,Long Elegant Dress,A-line Formal Dress
+Tall,Apple,Short,Broad,Long,Party,Flowing Evening Gown,Long Elegant Top,Drape Evening Dress
+Tall,Apple,Long,Broad,Short,Party,Empire Gown,Long Elegant Cardigan,Modest Evening Gown
+Tall,Rectangle,Short,Narrow,Long,Party,Long Elegant Dress,Formal Maxi,Evening Gown with Belt
+Tall,Rectangle,Long,Narrow,Short,Party,Straight Evening Gown,Long Cocktail Dress,Formal Dress with Jacket
+Tall,Hourglass,Short,Medium,Long,Party,Wrap Evening Gown,Long Fitted Dress,Elegant Belted Gown
+Tall,Hourglass,Long,Medium,Short,Party,Bodycon Evening Gown,Fitted Long Dress,Wrap Formal Dress

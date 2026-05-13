@@ -12,8 +12,8 @@
                     <i class="fas fa-sparkles me-3"></i>YourFit AI
                 </h1>
                 <p class="lead mb-4">
-                    Discover your perfect Pakistani outfit with our AI-powered fashion stylist. 
-                    Get personalized modest dress recommendations based on your unique body measurements.
+                    Discover your perfect modest outfit with our AI-powered fashion stylist. 
+                    Get personalized dress recommendations for any occasion based on your unique body measurements.
                 </p>
                 <div class="d-flex gap-3">
                     <button class="btn btn-light btn-lg" onclick="scrollToRecommendation()">
@@ -59,7 +59,7 @@
                         <i class="fas fa-heart"></i>
                     </div>
                     <h4>Modest Fashion</h4>
-                    <p>Specializing in modest Pakistani clothing including Shalwar Kameez, Kurtas, Lehengas, and traditional formal wear.</p>
+                    <p>Specializing in modest clothing for all occasions - from casual everyday wear to professional outfits and special events.</p>
                 </div>
             </div>
             
@@ -163,6 +163,18 @@
                                         <option value="Long">Long Torso</option>
                                     </select>
                                 </div>
+                                
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label fw-bold">
+                                        <i class="fas fa-calendar-alt me-2"></i>Occasion
+                                    </label>
+                                    <select class="form-select" id="occasion" name="occasion" required>
+                                        <option value="">Select Occasion</option>
+                                        <option value="Casual">🌟 Casual/Everyday</option>
+                                        <option value="Work">💼 Work/Professional</option>
+                                        <option value="Party">🎉 Party/Special Event</option>
+                                    </select>
+                                </div>
                             </div>
                             
                             <div class="text-center mt-4">
@@ -178,13 +190,37 @@
         
         <!-- Recommendation Result -->
         <div id="recommendation-result" class="row justify-content-center mt-4" style="display: none;">
-            <div class="col-lg-8">
+            <div class="col-lg-10">
                 <div class="card bg-success text-white shadow-lg">
                     <div class="card-body text-center p-4">
-                        <h3><i class="fas fa-star me-2"></i>Your Perfect Match!</h3>
-                        <h2 id="recommended-outfit" class="fw-bold my-3"></h2>
-                        <p><strong>Confidence Level: <span id="confidence-level"></span>%</strong></p>
-                        <p class="mb-3">This recommendation is based on AI analysis of your body measurements and Pakistani fashion expertise.</p>
+                        <h3><i class="fas fa-star me-2"></i>Your Perfect Modest Fashion Matches!</h3>
+                        <p><strong>Average Confidence Level: <span id="avg-confidence-level"></span>%</strong></p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-4 mb-3">
+                                <div class="recommendation-card">
+                                    <h5>🥇 Top Choice</h5>
+                                    <h4 id="recommendation-1" class="fw-bold text-warning"></h4>
+                                    <p>Confidence: <span id="confidence-1"></span>%</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="recommendation-card">
+                                    <h5>🥈 Alternative</h5>
+                                    <h4 id="recommendation-2" class="fw-bold text-warning"></h4>
+                                    <p>Confidence: <span id="confidence-2"></span>%</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="recommendation-card">
+                                    <h5>🥉 Third Option</h5>
+                                    <h4 id="recommendation-3" class="fw-bold text-warning"></h4>
+                                    <p>Confidence: <span id="confidence-3"></span>%</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="mb-3 mt-3">These recommendations are based on AI analysis of your body measurements and modest fashion expertise.</p>
                         
                         <div class="d-flex justify-content-center gap-3">
                             <button class="btn btn-light" onclick="showRegister()">

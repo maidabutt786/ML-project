@@ -10,7 +10,7 @@ from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
 import os
 import sys
-import bcrypt
+# bcrypt functionality handled by werkzeug
 from datetime import datetime
 import joblib
 
@@ -53,9 +53,15 @@ class Recommendation(db.Model):
     leg_ratio = db.Column(db.String(20), nullable=False)
     shoulder = db.Column(db.String(20), nullable=False)
     torso = db.Column(db.String(20), nullable=False)
+    occasion = db.Column(db.String(20), nullable=False)
     gender = db.Column(db.String(10), nullable=False)
-    recommendation = db.Column(db.String(100), nullable=False)
-    confidence = db.Column(db.Float, nullable=False)
+    recommendation1 = db.Column(db.String(100), nullable=False)
+    recommendation2 = db.Column(db.String(100), nullable=False)
+    recommendation3 = db.Column(db.String(100), nullable=False)
+    confidence1 = db.Column(db.Float, nullable=False)
+    confidence2 = db.Column(db.Float, nullable=False)
+    confidence3 = db.Column(db.Float, nullable=False)
+    avg_confidence = db.Column(db.Float, nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 # Routes
@@ -148,7 +154,7 @@ def predict():
         data = request.get_json()
         
         # Validation
-        required_fields = ['height', 'body_shape', 'leg_ratio', 'shoulder', 'torso', 'gender']
+        required_fields = ['height', 'body_shape', 'leg_ratio', 'shoulder', 'torso', 'occasion', 'gender']
         for field in required_fields:
             if not data.get(field):
                 return jsonify({'error': f'{field} is required'}), 400
@@ -160,6 +166,7 @@ def predict():
             leg_ratio=data['leg_ratio'],
             shoulder=data['shoulder'],
             torso=data['torso'],
+            occasion=data['occasion'],
             gender=data['gender']
         )
         
@@ -175,16 +182,23 @@ def predict():
                 leg_ratio=data['leg_ratio'],
                 shoulder=data['shoulder'],
                 torso=data['torso'],
+                occasion=data['occasion'],
                 gender=data['gender'],
-                recommendation=result['recommendation'],
-                confidence=result['confidence']
+                recommendation1=result['recommendations'][0],
+                recommendation2=result['recommendations'][1],
+                recommendation3=result['recommendations'][2],
+                confidence1=result['confidences'][0],
+                confidence2=result['confidences'][1],
+                confidence3=result['confidences'][2],
+                avg_confidence=result['avg_confidence']
             )
             db.session.add(recommendation)
             db.session.commit()
         
         return jsonify({
-            'recommendation': result['recommendation'],
-            'confidence': result['confidence'],
+            'recommendations': result['recommendations'],
+            'confidences': result['confidences'],
+            'avg_confidence': result['avg_confidence'],
             'message': 'Prediction successful'
         }), 200
     
@@ -211,8 +225,11 @@ def get_history():
                 'leg_ratio': rec.leg_ratio,
                 'shoulder': rec.shoulder,
                 'torso': rec.torso,
-                'recommendation': rec.recommendation,
-                'confidence': rec.confidence,
+                'occasion': rec.occasion,
+                'gender': rec.gender,
+                'recommendations': [rec.recommendation1, rec.recommendation2, rec.recommendation3],
+                'confidences': [rec.confidence1, rec.confidence2, rec.confidence3],
+                'avg_confidence': rec.avg_confidence,
                 'created_at': rec.created_at.isoformat()
             })
         

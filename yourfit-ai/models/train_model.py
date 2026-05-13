@@ -42,7 +42,7 @@ class YourFitAIModel:
         encoded_df = df.copy()
         
         # Features to encode
-        categorical_features = ['Height', 'BodyShape', 'LegRatio', 'Shoulder', 'Torso']
+        categorical_features = ['Height', 'BodyShape', 'LegRatio', 'Shoulder', 'Torso', 'Occasion']
         
         for feature in categorical_features:
             encoder = LabelEncoder()
@@ -62,36 +62,42 @@ class YourFitAIModel:
         # Encode features
         encoded_df, encoders = self.encode_features(df, gender)
         
-        # Separate features and target
-        X = encoded_df[['Height', 'BodyShape', 'LegRatio', 'Shoulder', 'Torso']]
-        y = encoded_df['Recommendation']
+        # Separate features and target - now including Occasion
+        X = encoded_df[['Height', 'BodyShape', 'LegRatio', 'Shoulder', 'Torso', 'Occasion']]
         
-        # Split data (remove stratify due to single samples per class)
-        X_train, X_test, y_train, y_test = train_test_split(
-            X, y, test_size=0.2, random_state=42
-        )
+        # For multiple recommendations, we'll train separate models for each recommendation slot
+        models = {}
+        for rec_num in [1, 2, 3]:
+            y = encoded_df[f'Recommendation{rec_num}']
+            
+            # Split data (remove stratify due to single samples per class)
+            X_train, X_test, y_train, y_test = train_test_split(
+                X, y, test_size=0.2, random_state=42
+            )
+            
+            # Train Random Forest model
+            model = RandomForestClassifier(
+                n_estimators=100,
+                max_depth=10,
+                random_state=42,
+                min_samples_split=2,
+                min_samples_leaf=1
+            )
+            
+            model.fit(X_train, y_train)
+            
+            # Evaluate model
+            y_pred = model.predict(X_test)
+            accuracy = accuracy_score(y_test, y_pred)
+            
+            print(f"{gender.title()} Model {rec_num} Performance:")
+            print(f"Accuracy: {accuracy:.3f}")
+            print(f"Training samples: {len(X_train)}")
+            print(f"Testing samples: {len(X_test)}")
+            
+            models[f'rec{rec_num}'] = model
         
-        # Train Random Forest model
-        model = RandomForestClassifier(
-            n_estimators=100,
-            max_depth=10,
-            random_state=42,
-            min_samples_split=2,
-            min_samples_leaf=1
-        )
-        
-        model.fit(X_train, y_train)
-        
-        # Evaluate model
-        y_pred = model.predict(X_test)
-        accuracy = accuracy_score(y_test, y_pred)
-        
-        print(f"\n{gender.title()} Model Performance:")
-        print(f"Accuracy: {accuracy:.3f}")
-        print(f"Training samples: {len(X_train)}")
-        print(f"Testing samples: {len(X_test)}")
-        
-        return model
+        return models
     
     def train_all_models(self):
         """Train models for both male and female predictions"""
@@ -143,21 +149,21 @@ class YourFitAIModel:
             print(f"Error loading models: {e}")
             return False
     
-    def predict(self, height, body_shape, leg_ratio, shoulder, torso, gender):
+    def predict(self, height, body_shape, leg_ratio, shoulder, torso, occasion, gender):
         """Predict dress recommendation for given body measurements"""
         try:
-            # Select appropriate model and encoders
+            # Select appropriate models and encoders
             if gender.lower() == 'female':
-                model = self.female_model
+                models = self.female_model
                 encoders = self.female_encoders
             else:
-                model = self.male_model
+                models = self.male_model
                 encoders = self.male_encoders
             
             # Encode input features
             encoded_features = []
-            feature_names = ['Height', 'BodyShape', 'LegRatio', 'Shoulder', 'Torso']
-            input_values = [height, body_shape, leg_ratio, shoulder, torso]
+            feature_names = ['Height', 'BodyShape', 'LegRatio', 'Shoulder', 'Torso', 'Occasion']
+            input_values = [height, body_shape, leg_ratio, shoulder, torso, occasion]
             
             for i, (feature, value) in enumerate(zip(feature_names, input_values)):
                 try:
@@ -167,16 +173,23 @@ class YourFitAIModel:
                     # Handle unseen categories
                     encoded_features.append(0)  # Default encoding
             
-            # Make prediction
-            prediction = model.predict([encoded_features])
+            # Make predictions for all three recommendation slots
+            recommendations = []
+            confidences = []
             
-            # Get prediction confidence
-            probabilities = model.predict_proba([encoded_features])
-            confidence = max(probabilities[0]) * 100
+            for rec_num in [1, 2, 3]:
+                model = models[f'rec{rec_num}']
+                prediction = model.predict([encoded_features])
+                probabilities = model.predict_proba([encoded_features])
+                confidence = max(probabilities[0]) * 100
+                
+                recommendations.append(prediction[0])
+                confidences.append(round(confidence, 2))
             
             return {
-                'recommendation': prediction[0],
-                'confidence': round(confidence, 2)
+                'recommendations': recommendations,
+                'confidences': confidences,
+                'avg_confidence': round(sum(confidences) / len(confidences), 2)
             }
             
         except Exception as e:
@@ -204,6 +217,7 @@ def main():
             leg_ratio='Short', 
             shoulder='Narrow',
             torso='Long',
+            occasion='Casual',
             gender='female'
         )
         print(f"Test prediction: {test_prediction}")
