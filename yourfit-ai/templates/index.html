@@ -177,16 +177,16 @@
         </div>
         
         <!-- Recommendation Result -->
-        <div id="recommendation-result" class="row justify-content-center mt-4" style="display: none;">
-            <div class="col-lg-8">
+        <div class="row justify-content-center" style="margin-top: 2rem;">
+            <div class="col-lg-8" id="recommendation-result" style="display: none;">
                 <div class="card bg-success text-white shadow-lg">
-                    <div class="card-body text-center p-4">
+                    <div class="card-body text-center p-5">
                         <h3><i class="fas fa-star me-2"></i>Your Perfect Match!</h3>
                         <h2 id="recommended-outfit" class="fw-bold my-3"></h2>
                         <p><strong>Confidence Level: <span id="confidence-level"></span>%</strong></p>
                         <p class="mb-3">This recommendation is based on AI analysis of your body measurements and Pakistani fashion expertise.</p>
                         
-                        <div class="d-flex justify-content-center gap-3">
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
                             <button class="btn btn-light" onclick="showRegister()">
                                 <i class="fas fa-save me-2"></i>Save to Profile
                             </button>

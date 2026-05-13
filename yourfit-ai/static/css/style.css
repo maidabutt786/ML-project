@@ -161,6 +161,23 @@ body {
     padding: 1.5rem;
 }
 
+/* Success Card (Result) */
+.card.bg-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(40, 167, 69, 0.3);
+}
+
+.card.bg-success .card-body {
+    padding: 2rem !important;
+}
+
+.card.bg-success h2 {
+    font-size: 2rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
 /* Stats Section */
 .about-stats {
     display: grid;
