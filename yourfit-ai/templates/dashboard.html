@@ -95,9 +95,19 @@
                                 </select>
                             </div>
                             
-                            <div class="col-md-4 mb-3 d-flex align-items-end">
-                                <button type="submit" class="btn btn-primary w-100">
-                                    <i class="fas fa-magic me-2"></i>Get Recommendation
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Occasion</label>
+                                <select class="form-select" id="dash-occasion" name="occasion" required>
+                                    <option value="">Select Occasion</option>
+                                    <option value="Casual">🌟 Casual</option>
+                                    <option value="Work">💼 Work</option>
+                                    <option value="Party">🎉 Party</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-12 mb-3 text-center">
+                                <button type="submit" class="btn btn-primary btn-lg px-5">
+                                    <i class="fas fa-magic me-2"></i>Get Recommendations
                                 </button>
                             </div>
                         </div>
@@ -106,9 +116,25 @@
                     <!-- Dashboard Recommendation Result -->
                     <div id="dashboard-recommendation-result" style="display: none;" class="mt-4">
                         <div class="alert alert-success">
-                            <h5><i class="fas fa-star me-2"></i>Recommended Outfit</h5>
-                            <h4 id="dash-recommended-outfit" class="fw-bold text-primary"></h4>
-                            <p><strong>Confidence: <span id="dash-confidence-level"></span>%</strong></p>
+                            <h5><i class="fas fa-star me-2"></i>Your Modest Fashion Recommendations</h5>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h6>🥇 Top Choice</h6>
+                                    <h5 id="dash-recommendation-1" class="fw-bold text-primary"></h5>
+                                    <small>Confidence: <span id="dash-confidence-1"></span>%</small>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6>🥈 Alternative</h6>
+                                    <h5 id="dash-recommendation-2" class="fw-bold text-primary"></h5>
+                                    <small>Confidence: <span id="dash-confidence-2"></span>%</small>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6>🥉 Third Option</h6>
+                                    <h5 id="dash-recommendation-3" class="fw-bold text-primary"></h5>
+                                    <small>Confidence: <span id="dash-confidence-3"></span>%</small>
+                                </div>
+                            </div>
+                            <p class="mt-2"><strong>Average Confidence: <span id="dash-avg-confidence"></span>%</strong></p>
                         </div>
                     </div>
                 </div>
@@ -225,6 +251,7 @@ document.getElementById('dashboard-recommendation-form').addEventListener('submi
         leg_ratio: formData.get('leg_ratio'),
         shoulder: formData.get('shoulder'),
         torso: formData.get('torso'),
+        occasion: formData.get('occasion'),
         gender: userGender
     };
     
@@ -240,15 +267,18 @@ document.getElementById('dashboard-recommendation-form').addEventListener('submi
         const result = await response.json();
         
         if (response.ok) {
-            // Show recommendation
-            document.getElementById('dash-recommended-outfit').textContent = result.recommendation;
-            document.getElementById('dash-confidence-level').textContent = result.confidence;
+            // Show recommendations
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById(`dash-recommendation-${i}`).textContent = result.recommendations[i-1];
+                document.getElementById(`dash-confidence-${i}`).textContent = result.confidences[i-1];
+            }
+            document.getElementById('dash-avg-confidence').textContent = result.avg_confidence;
             document.getElementById('dashboard-recommendation-result').style.display = 'block';
             
             // Reload history to show new recommendation
             loadHistory();
             
-            showAlert('Recommendation generated successfully!', 'success');
+            showAlert('Recommendations generated successfully!', 'success');
         } else {
             showAlert(result.error || 'Error getting recommendation', 'danger');
         }
@@ -301,8 +331,9 @@ function displayHistory(history) {
             <div class="row">
                 <div class="col-md-8">
                     <h5 class="text-primary mb-2">
-                        <i class="fas fa-tshirt me-2"></i>${item.recommendation}
+                        <i class="fas fa-tshirt me-2"></i>Top: ${item.recommendations[0]}
                     </h5>
+                    <small class="text-muted">Also: ${item.recommendations[1]}, ${item.recommendations[2]}</small>
                     <div class="row text-muted small">
                         <div class="col-6">
                             <strong>Height:</strong> ${item.height} | 
@@ -313,10 +344,19 @@ function displayHistory(history) {
                             <strong>Torso:</strong> ${item.torso}
                         </div>
                     </div>
+                    <div class="row text-muted small mt-1">
+                        <div class="col-6">
+                            <strong>Occasion:</strong> ${item.occasion} |
+                            <strong>Gender:</strong> ${item.gender.charAt(0).toUpperCase() + item.gender.slice(1)}
+                        </div>
+                        <div class="col-6">
+                            <strong>Recommendations:</strong> ${item.recommendations.length} options
+                        </div>
+                    </div>
                 </div>
                 <div class="col-md-4 text-end">
                     <div class="badge bg-success mb-2">
-                        <i class="fas fa-thumbs-up me-1"></i>${item.confidence}% Confidence
+                        <i class="fas fa-thumbs-up me-1"></i>${item.avg_confidence}% Avg Confidence
                     </div>
                     <div class="text-muted small">
                         <i class="fas fa-clock me-1"></i>${new Date(item.created_at).toLocaleDateString()}

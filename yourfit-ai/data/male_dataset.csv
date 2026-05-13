@@ -1,36 +1,55 @@
-Height,BodyShape,LegRatio,Shoulder,Torso,Recommendation
-Short,Rectangle,Short,Narrow,Long,Straight Kurta Pajama
-Short,Rectangle,Long,Narrow,Short,Short Kurta with Jeans
-Short,Triangle,Short,Broad,Long,Loose Fit Shalwar Kameez
-Short,Triangle,Long,Broad,Short,Casual Shirt with Trouser
-Short,Oval,Short,Medium,Long,Traditional Kurta Set
-Short,Oval,Long,Medium,Short,Modern Kurta with Pants
-Medium,Rectangle,Short,Narrow,Long,Classic Shalwar Kameez
-Medium,Rectangle,Long,Narrow,Short,Formal Shirt Trouser
-Medium,Triangle,Short,Broad,Long,Designer Kurta Pajama
-Medium,Triangle,Long,Broad,Short,Waistcoat with Kurta
-Medium,Oval,Short,Medium,Long,Embroidered Kurta Set
-Medium,Oval,Long,Medium,Short,Semi-formal Attire
-Tall,Rectangle,Short,Narrow,Long,Long Kurta with Churidar
-Tall,Rectangle,Long,Narrow,Short,Formal Three Piece
-Tall,Triangle,Short,Broad,Long,Traditional Sherwani
-Tall,Triangle,Long,Broad,Short,Bandhgala Suit
-Tall,Oval,Short,Medium,Long,Royal Kurta Pajama
-Tall,Oval,Long,Medium,Short,Designer Formal Wear
-Short,Rectangle,Medium,Narrow,Medium,Simple Kurta Set
-Short,Triangle,Medium,Broad,Medium,Cotton Shalwar Suit
-Short,Oval,Medium,Medium,Medium,Casual Wear Set
-Medium,Rectangle,Medium,Narrow,Medium,Office Wear Kurta
-Medium,Triangle,Medium,Broad,Medium,Party Wear Suit
-Medium,Oval,Medium,Medium,Medium,Festive Kurta Pajama
-Tall,Rectangle,Medium,Narrow,Medium,Professional Attire
-Tall,Triangle,Medium,Broad,Medium,Wedding Guest Outfit
-Tall,Oval,Medium,Medium,Medium,Traditional Ceremony Wear
-Short,Rectangle,Long,Broad,Long,Pathani Suit
-Short,Triangle,Short,Medium,Short,Nehru Jacket Set
-Medium,Rectangle,Short,Medium,Long,Jodhpuri Suit
-Medium,Triangle,Long,Medium,Medium,Indo-western Kurta
-Tall,Rectangle,Medium,Medium,Short,Angrakha Style Kurta
-Tall,Triangle,Medium,Narrow,Long,Classical Sherwani Set
-Short,Oval,Short,Broad,Medium,Relaxed Fit Kurta
-Medium,Oval,Long,Broad,Long,Formal Pakistani Suit
+Height,BodyShape,LegRatio,Shoulder,Torso,Occasion,Recommendation1,Recommendation2,Recommendation3
+Short,Rectangle,Short,Narrow,Long,Casual,Straight Fit Jeans with Polo,Chino Pants with Button-down,Casual Blazer with T-shirt
+Short,Rectangle,Long,Narrow,Short,Casual,Slim Fit Jeans with Henley,Khaki Shorts with Polo,Cardigan with Basic Tee
+Short,Triangle,Short,Broad,Long,Casual,Relaxed Fit Jeans with V-neck,Loose Chinos with Crew Neck,Unstructured Blazer
+Short,Triangle,Long,Broad,Short,Casual,Straight Jeans with Casual Shirt,Cargo Shorts with Tank Top,Light Jacket with Tee
+Short,Oval,Short,Medium,Long,Casual,Comfort Fit Jeans with Polo,Elastic Waist Pants with Henley,Cardigan with Button-down
+Short,Oval,Long,Medium,Short,Casual,Regular Fit Jeans with Crew Neck,Drawstring Shorts with Polo,Light Sweater with Tee
+Medium,Rectangle,Short,Narrow,Long,Casual,Slim Jeans with Button-down,Dress Pants with Polo,Casual Blazer with Henley
+Medium,Rectangle,Long,Narrow,Short,Casual,Straight Fit Jeans with Crew Neck,Chino Shorts with V-neck,Cardigan with Basic Tee
+Medium,Triangle,Short,Broad,Long,Casual,Relaxed Jeans with Loose Shirt,Wide Leg Pants with Tank,Unstructured Jacket
+Medium,Triangle,Long,Broad,Short,Casual,Regular Jeans with Casual Shirt,Bermuda Shorts with Polo,Light Blazer with Tee
+Medium,Oval,Short,Medium,Long,Casual,Comfort Jeans with Button-down,Elastic Pants with Henley,Cardigan with Crew Neck
+Medium,Oval,Long,Medium,Short,Casual,Regular Fit Jeans with Polo,Comfort Shorts with V-neck,Light Sweater with Tee
+Tall,Rectangle,Short,Narrow,Long,Casual,Slim Fit Jeans with Long Sleeve Tee,Dress Pants with Polo,Long Cardigan
+Tall,Rectangle,Long,Narrow,Short,Casual,Straight Jeans with Button-down,Long Chinos with Henley,Tall Blazer with Tee
+Tall,Triangle,Short,Broad,Long,Casual,Relaxed Jeans with Loose Long Sleeve,Wide Pants with Tank,Long Unstructured Jacket
+Tall,Triangle,Long,Broad,Short,Casual,Regular Jeans with Casual Shirt,Long Shorts with Polo,Tall Light Blazer
+Tall,Oval,Short,Medium,Long,Casual,Comfort Jeans with Long Button-down,Elastic Pants with Long Henley,Long Cardigan
+Tall,Oval,Long,Medium,Short,Casual,Regular Fit Jeans with Long Polo,Comfort Shorts with Long Tee,Tall Light Sweater
+Short,Rectangle,Short,Narrow,Long,Work,Dress Pants with Button-down Shirt,Chinos with Polo Shirt,Blazer with Dress Shirt
+Short,Rectangle,Long,Narrow,Short,Work,Slim Dress Pants with Oxford Shirt,Khakis with Collared Shirt,Sport Coat with Shirt
+Short,Triangle,Short,Broad,Long,Work,Relaxed Dress Pants with Loose Shirt,Wide Leg Trousers with Polo,Unstructured Blazer
+Short,Triangle,Long,Broad,Short,Work,Regular Dress Pants with Business Shirt,Comfort Fit Chinos with Collared Shirt,Casual Blazer
+Short,Oval,Short,Medium,Long,Work,Comfort Fit Dress Pants with Button-down,Elastic Waist Trousers with Polo,Cardigan with Shirt
+Short,Oval,Long,Medium,Short,Work,Regular Dress Pants with Oxford Shirt,Comfort Chinos with Business Shirt,Light Blazer
+Medium,Rectangle,Short,Narrow,Long,Work,Slim Dress Pants with Dress Shirt,Tailored Chinos with Button-down,Fitted Blazer
+Medium,Rectangle,Long,Narrow,Short,Work,Straight Dress Pants with Oxford Shirt,Slim Chinos with Polo,Sport Coat with Shirt
+Medium,Triangle,Short,Broad,Long,Work,Relaxed Dress Pants with Business Shirt,Wide Trousers with Collared Shirt,Loose Blazer
+Medium,Triangle,Long,Broad,Short,Work,Regular Dress Pants with Button-down,Comfort Chinos with Polo,Unstructured Blazer
+Medium,Oval,Short,Medium,Long,Work,Comfort Dress Pants with Oxford Shirt,Elastic Waist Trousers with Button-down,Cardigan Blazer
+Medium,Oval,Long,Medium,Short,Work,Regular Dress Pants with Business Shirt,Comfort Chinos with Collared Shirt,Light Sport Coat
+Tall,Rectangle,Short,Narrow,Long,Work,Slim Dress Pants with Long Dress Shirt,Tailored Trousers with Long Button-down,Tall Fitted Blazer
+Tall,Rectangle,Long,Narrow,Short,Work,Straight Dress Pants with Long Oxford,Long Chinos with Tall Polo,Tall Sport Coat
+Tall,Triangle,Short,Broad,Long,Work,Relaxed Dress Pants with Long Business Shirt,Wide Trousers with Long Collared,Tall Loose Blazer
+Tall,Triangle,Long,Broad,Short,Work,Regular Dress Pants with Long Button-down,Tall Chinos with Long Polo,Tall Unstructured Blazer
+Tall,Oval,Short,Medium,Long,Work,Comfort Dress Pants with Long Oxford,Elastic Trousers with Long Button-down,Tall Cardigan Blazer
+Tall,Oval,Long,Medium,Short,Work,Regular Dress Pants with Long Business Shirt,Tall Chinos with Long Collared,Tall Light Sport Coat
+Short,Rectangle,Short,Narrow,Long,Party,Dark Dress Pants with Dress Shirt,Formal Chinos with Button-down,Blazer with Tie
+Short,Rectangle,Long,Narrow,Short,Party,Slim Formal Pants with Oxford Shirt,Dressy Chinos with Collared Shirt,Sport Coat with Shirt
+Short,Triangle,Short,Broad,Long,Party,Relaxed Formal Pants with Loose Dress Shirt,Wide Leg Formal with Polo,Unstructured Formal Blazer
+Short,Triangle,Long,Broad,Short,Party,Regular Formal Pants with Business Shirt,Comfort Dress Chinos with Shirt,Casual Formal Blazer
+Short,Oval,Short,Medium,Long,Party,Comfort Formal Pants with Dress Shirt,Elastic Formal with Button-down,Formal Cardigan
+Short,Oval,Long,Medium,Short,Party,Regular Formal Pants with Oxford Shirt,Comfort Dress Chinos with Shirt,Light Formal Blazer
+Medium,Rectangle,Short,Narrow,Long,Party,Slim Formal Pants with Dress Shirt,Tailored Evening Chinos with Button-down,Fitted Evening Blazer
+Medium,Rectangle,Long,Narrow,Short,Party,Straight Formal Pants with Oxford Shirt,Slim Evening Chinos with Polo,Evening Sport Coat
+Medium,Triangle,Short,Broad,Long,Party,Relaxed Formal Pants with Business Shirt,Wide Evening Trousers with Shirt,Loose Evening Blazer
+Medium,Triangle,Long,Broad,Short,Party,Regular Formal Pants with Dress Shirt,Comfort Evening Chinos with Polo,Unstructured Evening Blazer
+Medium,Oval,Short,Medium,Long,Party,Comfort Formal Pants with Oxford Shirt,Elastic Evening Trousers with Button-down,Evening Cardigan Blazer
+Medium,Oval,Long,Medium,Short,Party,Regular Formal Pants with Business Shirt,Comfort Evening Chinos with Shirt,Light Evening Sport Coat
+Tall,Rectangle,Short,Narrow,Long,Party,Slim Formal Pants with Long Dress Shirt,Tall Evening Trousers with Long Button-down,Tall Fitted Evening Blazer
+Tall,Rectangle,Long,Narrow,Short,Party,Straight Formal Pants with Long Oxford,Long Evening Chinos with Tall Polo,Tall Evening Sport Coat
+Tall,Triangle,Short,Broad,Long,Party,Relaxed Formal Pants with Long Business Shirt,Wide Evening Trousers with Long Shirt,Tall Loose Evening Blazer
+Tall,Triangle,Long,Broad,Short,Party,Regular Formal Pants with Long Dress Shirt,Tall Evening Chinos with Long Polo,Tall Unstructured Evening Blazer
+Tall,Oval,Short,Medium,Long,Party,Comfort Formal Pants with Long Oxford,Elastic Evening Trousers with Long Button-down,Tall Evening Cardigan Blazer
+Tall,Oval,Long,Medium,Short,Party,Regular Formal Pants with Long Business Shirt,Tall Evening Chinos with Long Shirt,Tall Light Evening Sport Coat

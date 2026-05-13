@@ -132,7 +132,7 @@ async function handleRecommendationSubmit(e) {
         
         if (response.ok) {
             // Show recommendation result
-            showRecommendationResult(result.recommendation, result.confidence);
+            showRecommendationResult(result.recommendations, result.confidences, result.avg_confidence);
         } else {
             showAlert(result.error || 'Error getting recommendation', 'danger');
         }
@@ -147,14 +147,27 @@ async function handleRecommendationSubmit(e) {
 }
 
 // Show recommendation result
-function showRecommendationResult(recommendation, confidence) {
+function showRecommendationResult(recommendations, confidences, avgConfidence) {
     const resultDiv = document.getElementById('recommendation-result');
-    const outfitEl = document.getElementById('recommended-outfit');
-    const confidenceEl = document.getElementById('confidence-level');
     
-    if (resultDiv && outfitEl && confidenceEl) {
-        outfitEl.textContent = recommendation;
-        confidenceEl.textContent = confidence;
+    if (resultDiv) {
+        // Update each recommendation
+        for (let i = 1; i <= 3; i++) {
+            const recEl = document.getElementById(`recommendation-${i}`);
+            const confEl = document.getElementById(`confidence-${i}`);
+            
+            if (recEl && confEl) {
+                recEl.textContent = recommendations[i-1];
+                confEl.textContent = confidences[i-1];
+            }
+        }
+        
+        // Update average confidence
+        const avgConfEl = document.getElementById('avg-confidence-level');
+        if (avgConfEl) {
+            avgConfEl.textContent = avgConfidence;
+        }
+        
         resultDiv.style.display = 'block';
         resultDiv.classList.add('fade-in');
         
@@ -162,7 +175,7 @@ function showRecommendationResult(recommendation, confidence) {
         resultDiv.scrollIntoView({ behavior: 'smooth' });
     }
     
-    showAlert('Recommendation generated successfully!', 'success');
+    showAlert('Recommendations generated successfully!', 'success');
 }
 
 // Handle login

@@ -426,3 +426,36 @@ footer .list-unstyled li {
     right: 20px;
     z-index: 9999;
 }
+
+/* Recommendation Cards */
+.recommendation-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.3s ease;
+}
+
+.recommendation-card:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+}
+
+.recommendation-card h5 {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.recommendation-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+.recommendation-card p {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
