@@ -109,7 +109,8 @@ async function handleRecommendationSubmit(e) {
             leg_ratio: formData.get('leg_ratio'),
             shoulder: formData.get('shoulder'),
             torso: formData.get('torso'),
-            gender: formData.get('gender')
+            gender: formData.get('gender'),
+            occasion: formData.get('occasion')
         };
         
         // Validate required fields

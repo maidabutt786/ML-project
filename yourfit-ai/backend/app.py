@@ -29,6 +29,7 @@ CORS(app)
 
 # Initialize ML model
 ml_model = YourFitAIModel()
+models_initialized = False
 
 # Database Models
 class User(db.Model):
@@ -159,6 +160,12 @@ def predict():
             if not data.get(field):
                 return jsonify({'error': f'{field} is required'}), 400
         
+        # Check if models are loaded
+        if ml_model.female_model is None or ml_model.male_model is None:
+            print("Models not loaded, attempting to load...")
+            if not ml_model.load_models():
+                return jsonify({'error': 'ML models not available. Please try again later.'}), 503
+        
         # Make prediction
         result = ml_model.predict(
             height=data['height'],
@@ -171,7 +178,7 @@ def predict():
         )
         
         if result is None:
-            return jsonify({'error': 'Prediction failed'}), 500
+            return jsonify({'error': 'Prediction failed - invalid input values. Please check your selections.'}), 400
         
         # Save recommendation to history (if user is logged in)
         if 'user_id' in session:
@@ -203,7 +210,8 @@ def predict():
         }), 200
     
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        print(f"Prediction error: {e}")
+        return jsonify({'error': f'Prediction error: {str(e)}'}), 500
 
 @app.route('/api/history', methods=['GET'])
 def get_history():
@@ -212,31 +220,37 @@ def get_history():
         if 'user_id' not in session:
             return jsonify({'error': 'User not logged in'}), 401
         
+        user_id = session['user_id']
         recommendations = Recommendation.query.filter_by(
-            user_id=session['user_id']
+            user_id=user_id
         ).order_by(Recommendation.created_at.desc()).limit(10).all()
         
         history = []
         for rec in recommendations:
-            history.append({
-                'id': rec.id,
-                'height': rec.height,
-                'body_shape': rec.body_shape,
-                'leg_ratio': rec.leg_ratio,
-                'shoulder': rec.shoulder,
-                'torso': rec.torso,
-                'occasion': rec.occasion,
-                'gender': rec.gender,
-                'recommendations': [rec.recommendation1, rec.recommendation2, rec.recommendation3],
-                'confidences': [rec.confidence1, rec.confidence2, rec.confidence3],
-                'avg_confidence': rec.avg_confidence,
-                'created_at': rec.created_at.isoformat()
-            })
+            try:
+                history.append({
+                    'id': rec.id,
+                    'height': rec.height,
+                    'body_shape': rec.body_shape,
+                    'leg_ratio': rec.leg_ratio,
+                    'shoulder': rec.shoulder,
+                    'torso': rec.torso,
+                    'occasion': rec.occasion,
+                    'gender': rec.gender,
+                    'recommendations': [rec.recommendation1, rec.recommendation2, rec.recommendation3],
+                    'confidences': [float(rec.confidence1), float(rec.confidence2), float(rec.confidence3)],
+                    'avg_confidence': float(rec.avg_confidence),
+                    'created_at': rec.created_at.isoformat() if rec.created_at else None
+                })
+            except Exception as item_error:
+                print(f"Error processing history item {rec.id}: {item_error}")
+                continue
         
         return jsonify({'history': history}), 200
     
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        print(f"History error: {e}")
+        return jsonify({'error': f'Error loading history: {str(e)}'}), 500
 
 @app.route('/api/user', methods=['GET'])
 def get_user():
@@ -258,24 +272,31 @@ def health_check():
     return jsonify({
         'status': 'healthy',
         'message': 'YourFit AI API is running',
-        'ml_models_loaded': ml_model.female_model is not None and ml_model.male_model is not None
+        'ml_models_loaded': ml_model.female_model is not None and ml_model.male_model is not None,
+        'models_initialized': models_initialized
     }), 200
 
 # Initialize database and load ML models
 def initialize_app():
     """Initialize database and load ML models"""
+    global models_initialized
     try:
         # Create database tables
         with app.app_context():
             db.create_all()
         
         # Load ML models
-        if not ml_model.load_models():
-            print("Warning: Could not load pre-trained models. Run training first.")
+        if ml_model.load_models():
+            models_initialized = True
+            print("ML models loaded successfully!")
+        else:
+            print("Warning: Could not load pre-trained models. Will attempt to train them...")
+            models_initialized = False
         
         print("YourFit AI initialized successfully!")
     except Exception as e:
         print(f"Error initializing app: {e}")
+        models_initialized = False
 
 if __name__ == '__main__':
     # Initialize the app
