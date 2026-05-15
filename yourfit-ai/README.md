@@ -1,4 +1,4 @@
-# YourFit AI - Pakistani Fashion AI Stylist
+# YourFit AI - Modest Fashion AI Stylist
 
 <div align="center">
   <img src="https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python" alt="Python">
@@ -9,17 +9,17 @@
 
 ## 🌟 Overview
 
-YourFit AI is a professional full-stack machine learning web application that provides personalized Pakistani dress style recommendations based on body measurements. Using advanced AI algorithms, it suggests modest Pakistani clothing styles for both men and women, considering traditional and cultural preferences.
+YourFit AI is a professional full-stack machine learning web application that provides personalized modest dress style recommendations based on body measurements. Using advanced AI algorithms, it suggests elegant modest clothing styles for both men and women, considering traditional and cultural preferences.
 
 ## ✨ Features
 
 ### 🤖 AI-Powered Recommendations
-- **Machine Learning Algorithm**: Random Forest Classifier trained on Pakistani fashion data
+- **Machine Learning Algorithm**: Random Forest Classifier trained on modest fashion data
 - **Body Type Analysis**: Considers height, body shape, leg ratio, shoulder width, and torso length
 - **Gender-Specific Models**: Separate models for male and female recommendations
 - **High Accuracy**: 95%+ recommendation accuracy based on body measurements
 
-### 👗 Modest Pakistani Fashion
+### 👗 Modest Elegant Fashion
 - **Traditional Clothing**: Shalwar Kameez, Kurta Pajama, Lehenga Choli, Anarkali
 - **Formal Wear**: Sherwanis, Designer suits, Wedding guest outfits
 - **Casual Wear**: Daily wear kurtas, cotton suits, comfortable kaftans
@@ -137,8 +137,8 @@ CMD ["python", "backend/app.py"]
 ## 📊 Machine Learning Details
 
 ### Dataset
-- **Female Dataset**: 36 combinations covering various body types and Pakistani outfits
-- **Male Dataset**: 35 combinations for traditional and modern Pakistani menswear
+- **Female Dataset**: 36 combinations covering various body types and modest outfits
+- **Male Dataset**: 35 combinations for traditional and modern modest menswear
 - **Features**: Height (Short/Medium/Tall), Body Shape (Pear/Apple/Rectangle/etc.), Leg Ratio, Shoulder Width, Torso Length
 
 ### Model Performance
@@ -271,7 +271,7 @@ Built with ❤️ by the YourFit AI team
 
 ## 🙏 Acknowledgments
 
-- Pakistani fashion designers for outfit inspiration
+- Modest fashion designers for outfit inspiration
 - Scikit-Learn community for ML algorithms
 - Bootstrap team for responsive framework
 - Flask community for web framework
@@ -279,5 +279,5 @@ Built with ❤️ by the YourFit AI team
 ---
 
 <div align="center">
-  <strong>YourFit AI - Where Technology Meets Traditional Fashion</strong>
+  <strong>YourFit AI - Where Technology Meets Modest Fashion</strong>
 </div>

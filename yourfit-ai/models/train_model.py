@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 YourFit AI - Machine Learning Training Script
-Trains multiple models to recommend Pakistani dress styles based on body measurements
+Trains multiple models to recommend modest dress styles based on body measurements
 Compares 4 different classifiers: Random Forest, Gradient Boosting, SVM, and KNN
 """
 

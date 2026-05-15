@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 YourFit AI - Flask Backend Application
-Provides REST API for Pakistani dress style recommendations
+Provides REST API for modest dress style recommendations
 """
 
 from flask import Flask, request, jsonify, session, render_template
