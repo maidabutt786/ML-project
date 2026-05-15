@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
 """
 YourFit AI - Machine Learning Training Script
-Trains models to recommend Pakistani dress styles based on body measurements
+Trains multiple models to recommend Pakistani dress styles based on body measurements
+Compares 4 different classifiers: Random Forest, Gradient Boosting, SVM, and KNN
 """
 
 import pandas as pd
 import numpy as np
-from sklearn.model_selection import train_test_split
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.svm import SVC
+from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import LabelEncoder
-from sklearn.metrics import accuracy_score, classification_report
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, classification_report
 import joblib
 import os
+import json
+import time
 
 class YourFitAIModel:
     def __init__(self):
@@ -19,6 +24,36 @@ class YourFitAIModel:
         self.female_model = None
         self.male_encoders = {}
         self.female_encoders = {}
+        self.performance_metrics = {}
+        
+        # Define all 4 classifiers
+        self.classifiers = {
+            'Random Forest': RandomForestClassifier(
+                n_estimators=100,
+                max_depth=10,
+                random_state=42,
+                min_samples_split=2,
+                min_samples_leaf=1
+            ),
+            'Gradient Boosting': GradientBoostingClassifier(
+                n_estimators=100,
+                learning_rate=0.1,
+                max_depth=5,
+                random_state=42
+            ),
+            'SVM': SVC(
+                kernel='rbf',
+                C=1.0,
+                gamma='scale',
+                probability=True,
+                random_state=42
+            ),
+            'KNN': KNeighborsClassifier(
+                n_neighbors=5,
+                weights='distance',
+                metric='euclidean'
+            )
+        }
         
     def load_data(self):
         """Load datasets for male and female body measurements"""
@@ -66,46 +101,124 @@ class YourFitAIModel:
         return encoded_df, encoders
     
     def train_model(self, df, gender):
-        """Train Random Forest model for dress recommendations"""
+        """Train multiple classifiers and compare their performance"""
         # Encode features
         encoded_df, encoders = self.encode_features(df, gender)
         
-        # Separate features and target - now including Occasion
+        # Separate features and target
         X = encoded_df[['Height', 'BodyShape', 'LegRatio', 'Shoulder', 'Torso', 'Occasion']]
         
-        # For multiple recommendations, we'll train separate models for each recommendation slot
-        models = {}
+        # Store all models and their performance
+        all_models = {}
+        classifier_performance = {}
+        
+        print(f"\n{'='*60}")
+        print(f"Training {gender.upper()} Models - Comparing 4 Classifiers")
+        print(f"{'='*60}")
+        
+        # Train models for each recommendation slot
         for rec_num in [1, 2, 3]:
             y = encoded_df[f'Recommendation{rec_num}']
             
-            # Split data (remove stratify due to single samples per class)
+            # Split data
             X_train, X_test, y_train, y_test = train_test_split(
                 X, y, test_size=0.2, random_state=42
             )
             
-            # Train Random Forest model
-            model = RandomForestClassifier(
-                n_estimators=100,
-                max_depth=10,
-                random_state=42,
-                min_samples_split=2,
-                min_samples_leaf=1
-            )
+            print(f"\nRecommendation Slot {rec_num}:")
+            print(f"Training samples: {len(X_train)}, Testing samples: {len(X_test)}")
+            print("-" * 60)
             
-            model.fit(X_train, y_train)
+            best_model = None
+            best_accuracy = 0
+            best_classifier_name = ""
             
-            # Evaluate model
-            y_pred = model.predict(X_test)
-            accuracy = accuracy_score(y_test, y_pred)
+            # Train and evaluate each classifier
+            for clf_name, clf in self.classifiers.items():
+                start_time = time.time()
+                
+                # Train the model
+                clf.fit(X_train, y_train)
+                
+                # Make predictions
+                y_pred = clf.predict(X_test)
+                
+                # Calculate metrics
+                accuracy = accuracy_score(y_test, y_pred)
+                precision = precision_score(y_test, y_pred, average='weighted', zero_division=0)
+                recall = recall_score(y_test, y_pred, average='weighted', zero_division=0)
+                f1 = f1_score(y_test, y_pred, average='weighted', zero_division=0)
+                
+                # Cross-validation score (skip if too few samples)
+                try:
+                    if len(X_train) >= 3:
+                        cv_scores = cross_val_score(clf, X_train, y_train, cv=2, scoring='accuracy')
+                        cv_mean = cv_scores.mean()
+                    else:
+                        cv_mean = accuracy  # Use test accuracy if CV not possible
+                except:
+                    cv_mean = accuracy  # Fallback to test accuracy
+                
+                training_time = time.time() - start_time
+                
+                # Store performance metrics
+                key = f"{gender}_{clf_name}_rec{rec_num}"
+                classifier_performance[key] = {
+                    'accuracy': round(accuracy * 100, 2),
+                    'precision': round(precision * 100, 2),
+                    'recall': round(recall * 100, 2),
+                    'f1_score': round(f1 * 100, 2),
+                    'cv_score': round(cv_mean * 100, 2),
+                    'training_time': round(training_time, 3)
+                }
+                
+                # Print performance
+                print(f"\n{clf_name}:")
+                print(f"  Accuracy:  {accuracy*100:.2f}%")
+                print(f"  Precision: {precision*100:.2f}%")
+                print(f"  Recall:    {recall*100:.2f}%")
+                print(f"  F1-Score:  {f1*100:.2f}%")
+                print(f"  CV Score:  {cv_mean*100:.2f}%")
+                print(f"  Time:      {training_time:.3f}s")
+                
+                # Track best model
+                if accuracy > best_accuracy:
+                    best_accuracy = accuracy
+                    best_model = clf
+                    best_classifier_name = clf_name
             
-            print(f"{gender.title()} Model {rec_num} Performance:")
-            print(f"Accuracy: {accuracy:.3f}")
-            print(f"Training samples: {len(X_train)}")
-            print(f"Testing samples: {len(X_test)}")
-            
-            models[f'rec{rec_num}'] = model
+            print(f"\n✓ Best Classifier: {best_classifier_name} ({best_accuracy*100:.2f}%)")
+            all_models[f'rec{rec_num}'] = best_model
         
-        return models
+        # Calculate average performance for each classifier
+        print(f"\n{'='*60}")
+        print(f"Average Performance Across All Recommendation Slots:")
+        print(f"{'='*60}")
+        
+        for clf_name in self.classifiers.keys():
+            metrics = [classifier_performance[k] for k in classifier_performance.keys() 
+                      if gender in k and clf_name in k]
+            
+            if metrics:
+                avg_accuracy = sum(m['accuracy'] for m in metrics) / len(metrics)
+                avg_precision = sum(m['precision'] for m in metrics) / len(metrics)
+                avg_recall = sum(m['recall'] for m in metrics) / len(metrics)
+                avg_f1 = sum(m['f1_score'] for m in metrics) / len(metrics)
+                avg_cv = sum(m['cv_score'] for m in metrics) / len(metrics)
+                avg_time = sum(m['training_time'] for m in metrics) / len(metrics)
+                
+                print(f"\n{clf_name}:")
+                print(f"  Avg Accuracy:  {avg_accuracy:.2f}%")
+                print(f"  Avg Precision: {avg_precision:.2f}%")
+                print(f"  Avg Recall:    {avg_recall:.2f}%")
+                print(f"  Avg F1-Score:  {avg_f1:.2f}%")
+                print(f"  Avg CV Score:  {avg_cv:.2f}%")
+                print(f"  Avg Time:      {avg_time:.3f}s")
+        
+        # Store performance metrics
+        self.performance_metrics[gender] = classifier_performance
+        
+        return all_models
     
     def train_all_models(self):
         """Train models for both male and female predictions"""
@@ -125,9 +238,8 @@ class YourFitAIModel:
         return True
     
     def save_models(self):
-        """Save trained models and encoders"""
+        """Save trained models, encoders, and performance metrics"""
         try:
-            # Use absolute path to avoid issues with working directory
             import os
             model_dir = os.path.join(os.path.dirname(__file__), 'saved_models')
             os.makedirs(model_dir, exist_ok=True)
@@ -140,23 +252,27 @@ class YourFitAIModel:
             joblib.dump(self.female_encoders, os.path.join(model_dir, 'female_encoders.pkl'))
             joblib.dump(self.male_encoders, os.path.join(model_dir, 'male_encoders.pkl'))
             
-            print("Models and encoders saved successfully!")
+            # Save performance metrics as JSON
+            with open(os.path.join(model_dir, 'performance_metrics.json'), 'w') as f:
+                json.dump(self.performance_metrics, f, indent=4)
+            
+            print("\nModels, encoders, and performance metrics saved successfully!")
             return True
         except Exception as e:
             print(f"Error saving models: {e}")
             return False
     
     def load_models(self):
-        """Load pre-trained models and encoders"""
+        """Load pre-trained models, encoders, and performance metrics"""
         try:
             import os
-            # Use absolute path to avoid issues with working directory
             model_dir = os.path.join(os.path.dirname(__file__), 'saved_models')
             
             female_model_path = os.path.join(model_dir, 'female_model.pkl')
             male_model_path = os.path.join(model_dir, 'male_model.pkl')
             female_encoders_path = os.path.join(model_dir, 'female_encoders.pkl')
             male_encoders_path = os.path.join(model_dir, 'male_encoders.pkl')
+            metrics_path = os.path.join(model_dir, 'performance_metrics.json')
             
             # Check if files exist
             if not os.path.exists(female_model_path):
@@ -172,7 +288,12 @@ class YourFitAIModel:
             self.female_encoders = joblib.load(female_encoders_path)
             self.male_encoders = joblib.load(male_encoders_path)
             
-            print("Models and encoders loaded successfully!")
+            # Load performance metrics if available
+            if os.path.exists(metrics_path):
+                with open(metrics_path, 'r') as f:
+                    self.performance_metrics = json.load(f)
+            
+            print("Models, encoders, and metrics loaded successfully!")
             return True
         except Exception as e:
             print(f"Error loading models: {e}")

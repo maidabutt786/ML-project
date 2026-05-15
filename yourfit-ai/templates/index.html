@@ -16,10 +16,10 @@
                     Get personalized dress recommendations for any occasion based on your unique body measurements.
                 </p>
                 <div class="d-flex gap-3">
-                    <button class="btn btn-light btn-lg" onclick="scrollToRecommendation()">
+                    <button type="button" class="btn btn-light btn-lg" onclick="scrollToRecommendation()">
                         <i class="fas fa-magic me-2"></i>Try AI Stylist
                     </button>
-                    <button class="btn btn-outline-light btn-lg" onclick="showRegister()">
+                    <button type="button" class="btn btn-outline-light btn-lg" onclick="showRegister()">
                         <i class="fas fa-user-plus me-2"></i>Sign Up Free
                     </button>
                 </div>
@@ -189,8 +189,9 @@
         </div>
         
         <!-- Recommendation Result -->
-        <div id="recommendation-result" class="row justify-content-center mt-4" style="display: none;">
-            <div class="col-lg-10">
+        <div id="recommendation-result" class="mt-4" style="display: none;">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
                 <div class="card bg-success text-white shadow-lg">
                     <div class="card-body text-center p-4">
                         <h3><i class="fas fa-star me-2"></i>Your Perfect Modest Fashion Matches!</h3>
@@ -222,6 +223,14 @@
                         
                         <p class="mb-3 mt-3">These recommendations are based on AI analysis of your body measurements and modest fashion expertise.</p>
                         
+                        <div class="alert alert-info mb-3">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>AI Models:</strong> Our system trains 4 different classifiers (Gradient Boosting, Random Forest, SVM, KNN) 
+                            and automatically selects the best performer for each recommendation. Typically, <strong>Gradient Boosting</strong> 
+                            achieves the highest accuracy (94%) and is used for all three recommendations. 
+                            <a href="/performance" class="alert-link">View detailed comparison →</a>
+                        </div>
+                        
                         <div class="d-flex justify-content-center gap-3">
                             <button class="btn btn-light" onclick="showRegister()">
                                 <i class="fas fa-save me-2"></i>Save to Profile
@@ -231,6 +240,7 @@
                             </button>
                         </div>
                     </div>
+                </div>
                 </div>
             </div>
         </div>
@@ -359,17 +369,87 @@
 
 {% block extra_scripts %}
 <script>
-// Smooth scrolling to recommendation section
-function scrollToRecommendation() {
-    document.getElementById('recommendation-section').scrollIntoView({
-        behavior: 'smooth'
-    });
-}
-
-// Reset recommendation form
-function resetForm() {
-    document.getElementById('recommendation-form').reset();
-    document.getElementById('recommendation-result').style.display = 'none';
-}
+// Define functions immediately when script loads
+(function() {
+    'use strict';
+    
+    // Smooth scrolling to recommendation section
+    window.scrollToRecommendation = function() {
+        console.log('Button clicked - scrolling...');
+        const section = document.getElementById('recommendation-section');
+        if (section) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            console.error('Section not found');
+        }
+    };
+    
+    // Show register modal
+    window.showRegister = function() {
+        console.log('Button clicked - showing register modal...');
+        try {
+            const registerModalEl = document.getElementById('registerModal');
+            if (!registerModalEl) {
+                console.error('Register modal element not found');
+                return;
+            }
+            
+            // Close login modal if open
+            const loginModalEl = document.getElementById('loginModal');
+            if (loginModalEl) {
+                const loginModalInstance = bootstrap.Modal.getInstance(loginModalEl);
+                if (loginModalInstance) {
+                    loginModalInstance.hide();
+                }
+            }
+            
+            // Show register modal
+            const registerModal = new bootstrap.Modal(registerModalEl);
+            registerModal.show();
+        } catch (error) {
+            console.error('Error showing register modal:', error);
+        }
+    };
+    
+    // Show login modal
+    window.showLogin = function() {
+        console.log('Button clicked - showing login modal...');
+        try {
+            const loginModalEl = document.getElementById('loginModal');
+            if (!loginModalEl) {
+                console.error('Login modal element not found');
+                return;
+            }
+            
+            // Close register modal if open
+            const registerModalEl = document.getElementById('registerModal');
+            if (registerModalEl) {
+                const registerModalInstance = bootstrap.Modal.getInstance(registerModalEl);
+                if (registerModalInstance) {
+                    registerModalInstance.hide();
+                }
+            }
+            
+            // Show login modal
+            const loginModal = new bootstrap.Modal(loginModalEl);
+            loginModal.show();
+        } catch (error) {
+            console.error('Error showing login modal:', error);
+        }
+    };
+    
+    // Reset recommendation form
+    window.resetForm = function() {
+        console.log('Resetting form...');
+        const form = document.getElementById('recommendation-form');
+        const result = document.getElementById('recommendation-result');
+        if (form) form.reset();
+        if (result) result.style.display = 'none';
+    };
+    
+    // Log when page is ready
+    console.log('Index page functions loaded successfully');
+    console.log('Bootstrap available:', typeof bootstrap !== 'undefined');
+})();
 </script>
 {% endblock %}

@@ -10,6 +10,7 @@ from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
 import os
 import sys
+import json
 # bcrypt functionality handled by werkzeug
 from datetime import datetime
 import joblib
@@ -77,6 +78,11 @@ def dashboard():
     if 'user_id' not in session:
         return render_template('login.html')
     return render_template('dashboard.html')
+
+@app.route('/performance')
+def performance():
+    """Model performance comparison page"""
+    return render_template('performance.html')
 
 @app.route('/api/register', methods=['POST'])
 def register():
@@ -252,6 +258,31 @@ def get_history():
         print(f"History error: {e}")
         return jsonify({'error': f'Error loading history: {str(e)}'}), 500
 
+@app.route('/api/history/<int:recommendation_id>', methods=['DELETE'])
+def delete_recommendation(recommendation_id):
+    """Delete a specific recommendation from history"""
+    try:
+        if 'user_id' not in session:
+            return jsonify({'error': 'User not logged in'}), 401
+        
+        user_id = session['user_id']
+        recommendation = Recommendation.query.filter_by(
+            id=recommendation_id,
+            user_id=user_id
+        ).first()
+        
+        if not recommendation:
+            return jsonify({'error': 'Recommendation not found'}), 404
+        
+        db.session.delete(recommendation)
+        db.session.commit()
+        
+        return jsonify({'message': 'Recommendation deleted successfully'}), 200
+    
+    except Exception as e:
+        print(f"Delete error: {e}")
+        return jsonify({'error': f'Error deleting recommendation: {str(e)}'}), 500
+
 @app.route('/api/user', methods=['GET'])
 def get_user():
     """Get current user information"""
@@ -265,6 +296,25 @@ def get_user():
                 'gender': user.gender
             }), 200
     return jsonify({'error': 'User not logged in'}), 401
+
+@app.route('/api/performance', methods=['GET'])
+def get_performance_metrics():
+    """Get model performance comparison metrics"""
+    try:
+        import os
+        model_dir = os.path.join(os.path.dirname(__file__), '..', 'models', 'saved_models')
+        metrics_path = os.path.join(model_dir, 'performance_metrics.json')
+        
+        if os.path.exists(metrics_path):
+            with open(metrics_path, 'r') as f:
+                metrics = json.load(f)
+            return jsonify({'metrics': metrics}), 200
+        else:
+            return jsonify({'error': 'Performance metrics not available'}), 404
+    
+    except Exception as e:
+        print(f"Error loading performance metrics: {e}")
+        return jsonify({'error': f'Error loading metrics: {str(e)}'}), 500
 
 @app.route('/api/health', methods=['GET'])
 def health_check():

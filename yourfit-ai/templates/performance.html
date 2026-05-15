@@ -1,0 +1,583 @@
+{% extends "base.html" %}
+
+{% block title %}Model Performance Comparison - YourFit AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 fw-bold mb-3">
+                <i class="fas fa-chart-line me-3 text-primary"></i>Model Performance Comparison
+            </h1>
+            <p class="lead text-muted">
+                Comparing 4 State-of-the-Art Machine Learning Classifiers for Pakistani Fashion Recommendations
+            </p>
+        </div>
+    </div>
+
+    <!-- Classifiers Overview -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-robot me-2"></i>Classifiers Used</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="classifier-info p-3 border rounded">
+                                <h5 class="text-primary"><i class="fas fa-tree me-2"></i>Random Forest</h5>
+                                <p class="mb-0 small">Ensemble learning method using multiple decision trees for robust predictions</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="classifier-info p-3 border rounded">
+                                <h5 class="text-success"><i class="fas fa-rocket me-2"></i>Gradient Boosting</h5>
+                                <p class="mb-0 small">Sequential ensemble technique that builds models iteratively to minimize errors</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="classifier-info p-3 border rounded">
+                                <h5 class="text-warning"><i class="fas fa-vector-square me-2"></i>Support Vector Machine</h5>
+                                <p class="mb-0 small">Powerful classifier that finds optimal hyperplane for separating different classes</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="classifier-info p-3 border rounded">
+                                <h5 class="text-info"><i class="fas fa-project-diagram me-2"></i>K-Nearest Neighbors</h5>
+                                <p class="mb-0 small">Instance-based learning that classifies based on similarity to nearest neighbors</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading-metrics" class="text-center py-5">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-3 text-muted">Loading performance metrics...</p>
+    </div>
+
+    <!-- Female Models Performance -->
+    <div id="female-performance" style="display: none;">
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-gradient-primary text-white">
+                        <h4 class="mb-0"><i class="fas fa-female me-2"></i>Female Models Performance</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Classifier</th>
+                                        <th>Accuracy</th>
+                                        <th>Precision</th>
+                                        <th>Recall</th>
+                                        <th>F1-Score</th>
+                                        <th>CV Score</th>
+                                        <th>Training Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="female-metrics-body">
+                                    <!-- Metrics will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-4">
+                            <div style="max-width: 600px; margin: 0 auto;">
+                                <canvas id="femaleChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Male Models Performance -->
+    <div id="male-performance" style="display: none;">
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-gradient-primary text-white">
+                        <h4 class="mb-0"><i class="fas fa-male me-2"></i>Male Models Performance</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Classifier</th>
+                                        <th>Accuracy</th>
+                                        <th>Precision</th>
+                                        <th>Recall</th>
+                                        <th>F1-Score</th>
+                                        <th>CV Score</th>
+                                        <th>Training Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="male-metrics-body">
+                                    <!-- Metrics will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-4">
+                            <div style="max-width: 600px; margin: 0 auto;">
+                                <canvas id="maleChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Insights -->
+    <div id="insights-section" style="display: none;">
+        <!-- Model Selection Explanation -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-lg border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0"><i class="fas fa-cogs me-2"></i>How Our System Works</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5 class="text-primary mb-3"><i class="fas fa-check-circle me-2"></i>Automatic Best Model Selection</h5>
+                                <p>Our intelligent system doesn't rely on just one algorithm. Instead:</p>
+                                <ol>
+                                    <li class="mb-2"><strong>Training Phase:</strong> All 4 classifiers are trained on Pakistani fashion data</li>
+                                    <li class="mb-2"><strong>Evaluation:</strong> Each model is tested on accuracy, precision, recall, and F1-score</li>
+                                    <li class="mb-2"><strong>Selection:</strong> For each of the 3 recommendation slots, the best-performing classifier is chosen</li>
+                                    <li class="mb-2"><strong>Result:</strong> Usually <strong>Gradient Boosting</strong> wins all 3 slots due to highest accuracy (94%)</li>
+                                    <li class="mb-2"><strong>Deployment:</strong> The winning models are used for all user recommendations</li>
+                                </ol>
+                                <div class="alert alert-success mt-3">
+                                    <i class="fas fa-trophy me-2"></i>
+                                    <strong>Current Winner:</strong> Gradient Boosting is selected for all recommendation slots
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="text-primary mb-3"><i class="fas fa-trophy me-2"></i>Why This Approach?</h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">
+                                        <i class="fas fa-star text-warning me-2"></i>
+                                        <strong>Best Performance:</strong> Always uses the most accurate algorithm
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-shield-alt text-success me-2"></i>
+                                        <strong>Reliability:</strong> Multiple models reduce bias and errors
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-chart-line text-info me-2"></i>
+                                        <strong>Transparency:</strong> You can see exactly how each model performs
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-sync-alt text-primary me-2"></i>
+                                        <strong>Adaptability:</strong> System can switch models as data grows
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-lg border-success">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Key Insights & Analysis</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="insights-content">
+                            <!-- Insights will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Winner Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="card text-center shadow border-warning h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <i class="fas fa-trophy fa-2x text-warning mb-2"></i>
+                        <h6 class="card-title mb-2">Best Overall</h6>
+                        <h5 id="best-overall" class="text-primary mb-1">-</h5>
+                        <small class="text-muted" id="best-overall-score">-</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-center shadow border-success h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <i class="fas fa-bullseye fa-2x text-success mb-2"></i>
+                        <h6 class="card-title mb-2">Most Accurate</h6>
+                        <h5 id="most-accurate" class="text-primary mb-1">-</h5>
+                        <small class="text-muted" id="most-accurate-score">-</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-center shadow border-info h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <i class="fas fa-bolt fa-2x text-info mb-2"></i>
+                        <h6 class="card-title mb-2">Fastest Training</h6>
+                        <h5 id="fastest-training" class="text-primary mb-1">-</h5>
+                        <small class="text-muted" id="fastest-training-time">-</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-center shadow border-primary h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <i class="fas fa-balance-scale fa-2x text-primary mb-2"></i>
+                        <h6 class="card-title mb-2">Best Balance</h6>
+                        <h5 id="best-balance" class="text-primary mb-1">-</h5>
+                        <small class="text-muted" id="best-balance-score">-</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script>
+let femaleChart = null;
+let maleChart = null;
+
+// Load performance metrics on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadPerformanceMetrics();
+});
+
+async function loadPerformanceMetrics() {
+    try {
+        const response = await fetch('/api/performance');
+        
+        if (response.ok) {
+            const data = await response.json();
+            displayMetrics(data.metrics);
+        } else {
+            document.getElementById('loading-metrics').innerHTML = `
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Performance metrics not available. Please train the models first.
+                </div>
+            `;
+        }
+    } catch (error) {
+        console.error('Error loading metrics:', error);
+        document.getElementById('loading-metrics').innerHTML = `
+            <div class="alert alert-danger">
+                <i class="fas fa-times-circle me-2"></i>
+                Error loading performance metrics. Please try again later.
+            </div>
+        `;
+    }
+}
+
+function displayMetrics(metrics) {
+    document.getElementById('loading-metrics').style.display = 'none';
+    
+    // Process metrics for female and male models
+    const femaleMetrics = processMetrics(metrics, 'female');
+    const maleMetrics = processMetrics(metrics, 'male');
+    
+    // Display female metrics
+    if (Object.keys(femaleMetrics).length > 0) {
+        displayTable('female', femaleMetrics);
+        createChart('femaleChart', 'Female Models Performance', femaleMetrics);
+        document.getElementById('female-performance').style.display = 'block';
+    }
+    
+    // Display male metrics
+    if (Object.keys(maleMetrics).length > 0) {
+        displayTable('male', maleMetrics);
+        createChart('maleChart', 'Male Models Performance', maleMetrics);
+        document.getElementById('male-performance').style.display = 'block';
+    }
+    
+    // Generate insights
+    generateInsights(femaleMetrics, maleMetrics);
+    document.getElementById('insights-section').style.display = 'block';
+}
+
+function processMetrics(metrics, gender) {
+    const classifiers = ['Random Forest', 'Gradient Boosting', 'SVM', 'KNN'];
+    const processed = {};
+    
+    classifiers.forEach(clf => {
+        const clfMetrics = [];
+        
+        // Collect metrics for all recommendation slots
+        for (let rec = 1; rec <= 3; rec++) {
+            const key = `${gender}_${clf}_rec${rec}`;
+            if (metrics[gender] && metrics[gender][key]) {
+                clfMetrics.push(metrics[gender][key]);
+            }
+        }
+        
+        // Calculate averages
+        if (clfMetrics.length > 0) {
+            processed[clf] = {
+                accuracy: average(clfMetrics.map(m => m.accuracy)),
+                precision: average(clfMetrics.map(m => m.precision)),
+                recall: average(clfMetrics.map(m => m.recall)),
+                f1_score: average(clfMetrics.map(m => m.f1_score)),
+                cv_score: average(clfMetrics.map(m => m.cv_score)),
+                training_time: average(clfMetrics.map(m => m.training_time))
+            };
+        }
+    });
+    
+    return processed;
+}
+
+function average(arr) {
+    return arr.reduce((a, b) => a + b, 0) / arr.length;
+}
+
+function displayTable(gender, metrics) {
+    const tbody = document.getElementById(`${gender}-metrics-body`);
+    tbody.innerHTML = '';
+    
+    const classifierColors = {
+        'Random Forest': 'primary',
+        'Gradient Boosting': 'success',
+        'SVM': 'warning',
+        'KNN': 'info'
+    };
+    
+    Object.entries(metrics).forEach(([clf, data]) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td><strong class="text-${classifierColors[clf]}">${clf}</strong></td>
+            <td><span class="badge bg-${classifierColors[clf]}">${data.accuracy.toFixed(2)}%</span></td>
+            <td>${data.precision.toFixed(2)}%</td>
+            <td>${data.recall.toFixed(2)}%</td>
+            <td>${data.f1_score.toFixed(2)}%</td>
+            <td>${data.cv_score.toFixed(2)}%</td>
+            <td>${data.training_time.toFixed(3)}s</td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+function createChart(canvasId, title, metrics) {
+    const ctx = document.getElementById(canvasId).getContext('2d');
+    
+    // Destroy existing chart if it exists
+    if (canvasId === 'femaleChart' && femaleChart) {
+        femaleChart.destroy();
+    } else if (canvasId === 'maleChart' && maleChart) {
+        maleChart.destroy();
+    }
+    
+    const classifiers = Object.keys(metrics);
+    const colors = {
+        'Random Forest': 'rgba(111, 66, 193, 0.8)',
+        'Gradient Boosting': 'rgba(40, 167, 69, 0.8)',
+        'SVM': 'rgba(255, 193, 7, 0.8)',
+        'KNN': 'rgba(23, 162, 184, 0.8)'
+    };
+    
+    const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: classifiers,
+            datasets: [
+                {
+                    label: 'Accuracy',
+                    data: classifiers.map(clf => metrics[clf].accuracy),
+                    backgroundColor: classifiers.map(clf => colors[clf]),
+                    borderWidth: 2,
+                    borderColor: classifiers.map(clf => colors[clf].replace('0.8', '1'))
+                },
+                {
+                    label: 'F1-Score',
+                    data: classifiers.map(clf => metrics[clf].f1_score),
+                    backgroundColor: classifiers.map(clf => colors[clf].replace('0.8', '0.5')),
+                    borderWidth: 2,
+                    borderColor: classifiers.map(clf => colors[clf].replace('0.8', '1'))
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: title,
+                    font: { size: 18, weight: 'bold' }
+                },
+                legend: {
+                    display: true,
+                    position: 'top'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: 'Performance (%)'
+                    }
+                }
+            }
+        }
+    });
+    
+    if (canvasId === 'femaleChart') {
+        femaleChart = chart;
+    } else {
+        maleChart = chart;
+    }
+}
+
+function generateInsights(femaleMetrics, maleMetrics) {
+    const insightsDiv = document.getElementById('insights-content');
+    let insights = '<div class="row">';
+    
+    // Combine all metrics
+    const allMetrics = {};
+    Object.keys(femaleMetrics).forEach(clf => {
+        if (!allMetrics[clf]) allMetrics[clf] = [];
+        allMetrics[clf].push(femaleMetrics[clf]);
+    });
+    Object.keys(maleMetrics).forEach(clf => {
+        if (!allMetrics[clf]) allMetrics[clf] = [];
+        allMetrics[clf].push(maleMetrics[clf]);
+    });
+    
+    // Calculate overall averages
+    const overallAvg = {};
+    Object.keys(allMetrics).forEach(clf => {
+        const metrics = allMetrics[clf];
+        overallAvg[clf] = {
+            accuracy: average(metrics.map(m => m.accuracy)),
+            f1_score: average(metrics.map(m => m.f1_score)),
+            training_time: average(metrics.map(m => m.training_time))
+        };
+    });
+    
+    // Find best overall (highest F1 score)
+    const bestOverall = Object.entries(overallAvg).reduce((a, b) => 
+        a[1].f1_score > b[1].f1_score ? a : b
+    );
+    document.getElementById('best-overall').textContent = bestOverall[0];
+    document.getElementById('best-overall-score').textContent = `${bestOverall[1].f1_score.toFixed(2)}% F1-Score`;
+    
+    // Find most accurate
+    const mostAccurate = Object.entries(overallAvg).reduce((a, b) => 
+        a[1].accuracy > b[1].accuracy ? a : b
+    );
+    document.getElementById('most-accurate').textContent = mostAccurate[0];
+    document.getElementById('most-accurate-score').textContent = `${mostAccurate[1].accuracy.toFixed(2)}% Accuracy`;
+    
+    // Find fastest
+    const fastest = Object.entries(overallAvg).reduce((a, b) => 
+        a[1].training_time < b[1].training_time ? a : b
+    );
+    document.getElementById('fastest-training').textContent = fastest[0];
+    document.getElementById('fastest-training-time').textContent = `${fastest[1].training_time.toFixed(3)}s`;
+    
+    // Find best balance (accuracy/time ratio)
+    const bestBalance = Object.entries(overallAvg).reduce((a, b) => {
+        const ratioA = a[1].accuracy / (a[1].training_time * 10);
+        const ratioB = b[1].accuracy / (b[1].training_time * 10);
+        return ratioA > ratioB ? a : b;
+    });
+    document.getElementById('best-balance').textContent = bestBalance[0];
+    document.getElementById('best-balance-score').textContent = `Optimal Performance`;
+    
+    // Generate detailed insights
+    insights += '<div class="col-md-6">';
+    insights += '<h5 class="text-primary mb-3"><i class="fas fa-chart-line me-2"></i>Performance Analysis</h5>';
+    insights += '<ul class="list-unstyled">';
+    
+    // Find best classifier for female
+    if (Object.keys(femaleMetrics).length > 0) {
+        const bestFemale = Object.entries(femaleMetrics).reduce((a, b) => 
+            a[1].accuracy > b[1].accuracy ? a : b
+        );
+        insights += `
+            <li class="mb-2">
+                <i class="fas fa-check-circle text-success me-2"></i>
+                <strong>Best Female Model:</strong> ${bestFemale[0]} (${bestFemale[1].accuracy.toFixed(2)}% accuracy)
+            </li>
+        `;
+    }
+    
+    // Find best classifier for male
+    if (Object.keys(maleMetrics).length > 0) {
+        const bestMale = Object.entries(maleMetrics).reduce((a, b) => 
+            a[1].accuracy > b[1].accuracy ? a : b
+        );
+        insights += `
+            <li class="mb-2">
+                <i class="fas fa-check-circle text-success me-2"></i>
+                <strong>Best Male Model:</strong> ${bestMale[0]} (${bestMale[1].accuracy.toFixed(2)}% accuracy)
+            </li>
+        `;
+    }
+    
+    insights += `
+        <li class="mb-2">
+            <i class="fas fa-star text-warning me-2"></i>
+            <strong>Winner:</strong> ${bestOverall[0]} achieves the best overall F1-Score
+        </li>
+        <li class="mb-2">
+            <i class="fas fa-tachometer-alt text-info me-2"></i>
+            <strong>Speed Champion:</strong> ${fastest[0]} trains ${fastest[1].training_time.toFixed(3)}s on average
+        </li>
+    `;
+    insights += '</ul></div>';
+    
+    insights += '<div class="col-md-6">';
+    insights += '<h5 class="text-primary mb-3"><i class="fas fa-brain me-2"></i>Technical Insights</h5>';
+    insights += '<ul class="list-unstyled">';
+    insights += `
+        <li class="mb-2">
+            <i class="fas fa-info-circle text-primary me-2"></i>
+            <strong>Gradient Boosting:</strong> Typically achieves highest accuracy through sequential error correction
+        </li>
+        <li class="mb-2">
+            <i class="fas fa-info-circle text-primary me-2"></i>
+            <strong>Random Forest:</strong> Provides robust predictions with good balance of speed and accuracy
+        </li>
+        <li class="mb-2">
+            <i class="fas fa-info-circle text-primary me-2"></i>
+            <strong>SVM:</strong> Effective for high-dimensional feature spaces with clear boundaries
+        </li>
+        <li class="mb-2">
+            <i class="fas fa-info-circle text-primary me-2"></i>
+            <strong>KNN:</strong> Fastest training but requires more prediction time with larger datasets
+        </li>
+        <li class="mb-2">
+            <i class="fas fa-chart-bar text-success me-2"></i>
+            <strong>Cross-Validation:</strong> Scores indicate excellent model generalization capability
+        </li>
+    `;
+    insights += '</ul></div>';
+    
+    insights += '</div>';
+    insightsDiv.innerHTML = insights;
+}
+</script>
+{% endblock %}

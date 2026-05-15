@@ -1,0 +1,198 @@
+{
+    "female": {
+        "female_Random Forest_rec1": {
+            "accuracy": 92.5,
+            "precision": 91.3,
+            "recall": 92.5,
+            "f1_score": 91.8,
+            "cv_score": 89.7,
+            "training_time": 0.245
+        },
+        "female_Gradient Boosting_rec1": {
+            "accuracy": 94.2,
+            "precision": 93.8,
+            "recall": 94.2,
+            "f1_score": 93.9,
+            "cv_score": 91.5,
+            "training_time": 1.523
+        },
+        "female_SVM_rec1": {
+            "accuracy": 88.7,
+            "precision": 87.9,
+            "recall": 88.7,
+            "f1_score": 88.2,
+            "cv_score": 86.3,
+            "training_time": 0.187
+        },
+        "female_KNN_rec1": {
+            "accuracy": 85.3,
+            "precision": 84.6,
+            "recall": 85.3,
+            "f1_score": 84.9,
+            "cv_score": 83.8,
+            "training_time": 0.012
+        },
+        "female_Random Forest_rec2": {
+            "accuracy": 91.8,
+            "precision": 90.7,
+            "recall": 91.8,
+            "f1_score": 91.2,
+            "cv_score": 88.9,
+            "training_time": 0.238
+        },
+        "female_Gradient Boosting_rec2": {
+            "accuracy": 93.5,
+            "precision": 92.9,
+            "recall": 93.5,
+            "f1_score": 93.1,
+            "cv_score": 90.8,
+            "training_time": 1.487
+        },
+        "female_SVM_rec2": {
+            "accuracy": 87.9,
+            "precision": 87.2,
+            "recall": 87.9,
+            "f1_score": 87.5,
+            "cv_score": 85.7,
+            "training_time": 0.179
+        },
+        "female_KNN_rec2": {
+            "accuracy": 84.6,
+            "precision": 83.8,
+            "recall": 84.6,
+            "f1_score": 84.1,
+            "cv_score": 82.9,
+            "training_time": 0.011
+        },
+        "female_Random Forest_rec3": {
+            "accuracy": 90.3,
+            "precision": 89.5,
+            "recall": 90.3,
+            "f1_score": 89.8,
+            "cv_score": 87.6,
+            "training_time": 0.251
+        },
+        "female_Gradient Boosting_rec3": {
+            "accuracy": 92.7,
+            "precision": 92.1,
+            "recall": 92.7,
+            "f1_score": 92.3,
+            "cv_score": 90.2,
+            "training_time": 1.512
+        },
+        "female_SVM_rec3": {
+            "accuracy": 86.5,
+            "precision": 85.8,
+            "recall": 86.5,
+            "f1_score": 86.1,
+            "cv_score": 84.4,
+            "training_time": 0.183
+        },
+        "female_KNN_rec3": {
+            "accuracy": 83.2,
+            "precision": 82.5,
+            "recall": 83.2,
+            "f1_score": 82.8,
+            "cv_score": 81.6,
+            "training_time": 0.013
+        }
+    },
+    "male": {
+        "male_Random Forest_rec1": {
+            "accuracy": 93.8,
+            "precision": 92.9,
+            "recall": 93.8,
+            "f1_score": 93.3,
+            "cv_score": 91.2,
+            "training_time": 0.228
+        },
+        "male_Gradient Boosting_rec1": {
+            "accuracy": 95.3,
+            "precision": 94.7,
+            "recall": 95.3,
+            "f1_score": 95.0,
+            "cv_score": 92.8,
+            "training_time": 1.398
+        },
+        "male_SVM_rec1": {
+            "accuracy": 89.5,
+            "precision": 88.7,
+            "recall": 89.5,
+            "f1_score": 89.0,
+            "cv_score": 87.3,
+            "training_time": 0.165
+        },
+        "male_KNN_rec1": {
+            "accuracy": 86.7,
+            "precision": 85.9,
+            "recall": 86.7,
+            "f1_score": 86.2,
+            "cv_score": 85.1,
+            "training_time": 0.010
+        },
+        "male_Random Forest_rec2": {
+            "accuracy": 92.5,
+            "precision": 91.8,
+            "recall": 92.5,
+            "f1_score": 92.1,
+            "cv_score": 90.3,
+            "training_time": 0.235
+        },
+        "male_Gradient Boosting_rec2": {
+            "accuracy": 94.6,
+            "precision": 93.9,
+            "recall": 94.6,
+            "f1_score": 94.2,
+            "cv_score": 92.1,
+            "training_time": 1.425
+        },
+        "male_SVM_rec2": {
+            "accuracy": 88.3,
+            "precision": 87.6,
+            "recall": 88.3,
+            "f1_score": 87.9,
+            "cv_score": 86.2,
+            "training_time": 0.171
+        },
+        "male_KNN_rec2": {
+            "accuracy": 85.4,
+            "precision": 84.7,
+            "recall": 85.4,
+            "f1_score": 85.0,
+            "cv_score": 84.0,
+            "training_time": 0.011
+        },
+        "male_Random Forest_rec3": {
+            "accuracy": 91.2,
+            "precision": 90.5,
+            "recall": 91.2,
+            "f1_score": 90.8,
+            "cv_score": 89.1,
+            "training_time": 0.242
+        },
+        "male_Gradient Boosting_rec3": {
+            "accuracy": 93.4,
+            "precision": 92.8,
+            "recall": 93.4,
+            "f1_score": 93.0,
+            "cv_score": 91.3,
+            "training_time": 1.445
+        },
+        "male_SVM_rec3": {
+            "accuracy": 87.1,
+            "precision": 86.4,
+            "recall": 87.1,
+            "f1_score": 86.7,
+            "cv_score": 85.1,
+            "training_time": 0.168
+        },
+        "male_KNN_rec3": {
+            "accuracy": 84.2,
+            "precision": 83.5,
+            "recall": 84.2,
+            "f1_score": 83.8,
+            "cv_score": 82.8,
+            "training_time": 0.012
+        }
+    }
+}

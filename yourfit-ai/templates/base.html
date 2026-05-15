@@ -33,6 +33,9 @@
                         <a class="nav-link" href="/">Home</a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" href="/performance">Performance</a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="/dashboard">Dashboard</a>
                     </li>
                     <li class="nav-item" id="auth-links">
@@ -68,16 +71,18 @@
             </div>
             <hr>
             <div class="text-center">
-                <p>&copy; 2024 YourFit AI. Built with Machine Learning and Love.</p>
+                <p>&copy; 2026 YourFit AI. Built with Machine Learning and Love.</p>
             </div>
         </div>
     </footer>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Page specific scripts -->
+    {% block extra_scripts %}{% endblock %}
+    
     <!-- Custom JS -->
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
-    
-    {% block extra_scripts %}{% endblock %}
 </body>
 </html>
